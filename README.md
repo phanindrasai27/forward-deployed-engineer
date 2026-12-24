@@ -94,6 +94,12 @@ you start and no certificate at the end. The five exercises are not the whole
 job either: they are the five failures that are cheap to practise and expensive
 to meet for the first time in front of a customer.
 
+## The job behind the five
+
+[docs/the-job.md](docs/the-job.md) is the map: seven stages of a deployment, the
+failure each stage produces, the exercise that drills it, the five artefacts you
+leave behind, and the ten questions to ask in the first hour on a new account.
+
 ## Adding an exercise
 
 `python3 -m range new 06-your-idea` scaffolds the directory. The bar is in
