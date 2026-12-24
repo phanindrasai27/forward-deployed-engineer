@@ -1,0 +1,16 @@
+{
+  "id": "06-mcp",
+  "title": "The MCP server: deployed into a customer's records with a token in the way",
+  "minutes": 50,
+  "failure_mode": "The server answers the protocol and does the job on the happy path, then submits the same candidate twice on a retry and lets a read-only token submit, because the boundaries were never part of the demo",
+  "interface": "dir",
+  "reference": "reference",
+  "naive": "naive",
+  "naive_fails": [
+    "auth_required",
+    "role_permission",
+    "single_submission",
+    "shortlist"
+  ],
+  "task": "Your solution is a directory containing server.py: an MCP server over JSON-RPC on stdio, deployed against the customer's seeded ATS in data/store.json. Run as `python3 server.py --store <path> --tokens <path>`, one JSON object per line in, one out.\n\nMethods: initialize (answer a protocolVersion, capabilities and serverInfo), tools/list (four tools with inputSchema: search_candidates, get_job, submit_candidate, list_submissions), tools/call (answer {content: [{type: \"text\", text: <json>}], isError: false}, or isError true with the reason in the text).\n\nEvery tools/call carries the caller's token in params._meta.token, and data/tokens.json maps a token to a role. A viewer may read and may not submit. A call with no token or an unknown one is refused before anything is touched.\n\nsubmit_candidate takes job_id, candidate_id and request_id. The client retries after a timeout, so a repeated request_id must return the submission that already exists rather than create a second one: a double submission to the same client can cost the agency its fee. A candidate who is not on the job's shortlist is refused, with the reason in the message.\n\nThe referee is a scripted client. It calls your tools, then reads the store and judges the end state: the job stage, the activity log, and the records that must not have changed.\n\nRun it: python3 -m range check 06-mcp --solution path/to/your/directory"
+}

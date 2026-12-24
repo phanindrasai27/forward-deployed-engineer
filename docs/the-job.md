@@ -8,7 +8,7 @@ someone else and can change without telling you.
 
 This page is the map the exercises hang on. Every stage below names the failure
 that stage produces and the exercise that drills it. The exercises are the
-useful part; this page is just the reason they are the five they are.
+useful part; this page is just the reason they are the six they are.
 
 ## A week, in seven stages
 
@@ -25,10 +25,15 @@ field the model needs. **Exercise 01.** The skill is not cleaning data. It is
 refusing the rows you cannot clean, counting what you saw, and telling the
 customer what to fix at the source so the next export is better.
 
-**3. Build.** The part that is engineering as usual, with one difference: it has
-to run inside their network, against their identity provider, with their logging
-and their approval for every dependency. The failure is a build that only runs
-on your laptop.
+**3. Build, then expose.** The part that is engineering as usual, with one
+difference: it has to run inside their network, against their identity provider,
+with their logging and their approval for every dependency. Then it becomes
+tools an agent can call, and the boundaries stop being theoretical: a retry that
+submits the same record twice, a token that was only meant to read, a row that
+was never meant to leave. **Exercise 06.** The skill is resolving the caller's
+role before the arguments, and making every write idempotent on a request id,
+because the client retries and the customer's records are what you are being
+trusted with.
 
 **4. Eval.** The customer will ask whether it works. "It looked good in the
 meeting" is not an answer, and neither is 94% on a test set that shares rows
@@ -97,7 +102,7 @@ depth in one of those, and it does not become one on its own.
 
 ## Practising it
 
-The five failures above are cheap to rehearse and expensive to meet for the
-first time in front of a customer. That is the whole argument for this repo:
-`python3 -m range verify` runs all five in about a second, offline, with no
-model and no key, and tells you which one you have not done.
+The failures above are cheap to rehearse and expensive to meet for the first
+time in front of a customer. That is the whole argument for this repo:
+`python3 -m range verify` runs all six in about a second, offline, with no model
+and no key, and tells you which one you have not done.

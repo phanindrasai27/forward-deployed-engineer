@@ -99,6 +99,18 @@ class DataMatchesItsGenerator(unittest.TestCase):
                 self.assertEqual(json.load(fh), case)
 
 
+    def test_06_mcp(self):
+        from range.runner import load_module
+
+        folder = os.path.join(EXERCISES, "06-mcp", "data")
+        make = load_module(os.path.join(folder, "make.py"), "make_mcp")
+        store, tokens = make.build()
+        with open(os.path.join(folder, "store.json"), encoding="utf-8") as fh:
+            self.assertEqual(json.load(fh), store)
+        with open(os.path.join(folder, "tokens.json"), encoding="utf-8") as fh:
+            self.assertEqual(json.load(fh), tokens)
+
+
 class RefereesCanFail(unittest.TestCase):
     """A referee that cannot fail is decoration. Each mutation is a small, real
     mistake in the reference, and the check that should notice it is named."""
@@ -109,6 +121,7 @@ class RefereesCanFail(unittest.TestCase):
         ("03-drift", "reference.py", "FACTOR = 10", "FACTOR = 1000", "unit"),
         ("04-runbook", "reference/run.sh", 'exec python3 "$here/pipeline.py" "$@"', 'python3 pipeline.py "$@"', "path_independent"),
         ("05-demo", "reference/demo.py", "for case_id, results in failing:", "for case_id, results in passing:", "failure_first"),
+        ("06-mcp", "reference/server.py", 'if name in WRITE_TOOLS and role != "recruiter":', "if False:", "role_permission"),
     ]
 
     def test_each_mutation_is_caught(self):

@@ -1,10 +1,10 @@
 # A practice range for forward-deployed engineering
 
-Five exercises drawn from the ways a deployment actually fails: the customer's
-data, the eval, the silent upstream change, the handover, and the demo. Each one
-ships messy data with ground truth, a referee that scores your implementation
-offline in seconds, a reference solution that passes, and a naive solution that
-fails a declared set of checks.
+Six exercises drawn from the ways a deployment actually fails: the customer's
+data, the eval, the silent upstream change, the handover, the MCP server that
+writes to their records, and the demo. Each one ships messy data with ground
+truth, a referee that scores your implementation offline in seconds, a reference
+solution that passes, and a naive solution that fails a declared set of checks.
 
 **Checkable is the point.** A repo you cannot verify is a repo you star and
 forget, so everything below is re-proved by one command.
@@ -22,10 +22,28 @@ solution, and fails if either drifts from what the repo claims.
 <!-- range:numbers -->
 | exercises | checks | checks the naive solutions fail |
 | --------- | ------ | ------------------------------- |
-| 5 | 34 | 25 |
+| 6 | 40 | 29 |
 <!-- /range:numbers -->
 
-## The five
+## Why this form, and not another eval tool
+
+The primitive here is not new. Scored end-state checks on customer-shaped data
+exist in research benchmark code: [tau2-bench](https://github.com/sierra-research/tau2-bench)
+replays an agent's actions and compares the database against a gold state,
+[CRMArena](https://github.com/SalesforceAIResearch/CRMArena) runs professional
+CRM tasks against a real org, and
+[SOPBench](https://aclanthology.org/2026.emnlp-main.936.pdf) scores whether an
+agent followed the procedure rather than only whether it reached the outcome.
+All three are benchmarks: they score an agent, and you read the number.
+
+What none of them is, and what the eval tooling around them is not either, is a
+place to practise. A benchmark tells you how a system scored. It does not tell
+you which of your own habits failed, it does not run in a second with no model
+and no key, and it does not ship a naive baseline that fails a declared set of
+checks so you can see the difference between a plausible answer and a correct
+one. That is the form this repo takes, and it is the whole reason it exists.
+
+## The six
 
 | # | exercise | the failure it drills | checks |
 | - | -------- | --------------------- | ------ |
@@ -34,6 +52,7 @@ solution, and fails if either drifts from what the repo claims.
 | 03 | drift | a column keeps its name and changes its unit, so the schema check sees nothing | 6 |
 | 04 | runbook | an operator runs it from another directory, twice, with a file that arrived truncated | 6 |
 | 05 | demo | five green lines, typed-in totals, and no way for the customer to tell it from a demo that never looks | 5 |
+| 06 | mcp | the server answers the protocol, then submits the same candidate twice on a retry and lets a read-only token submit | 6 |
 
 ## Do one now
 
@@ -66,7 +85,8 @@ test suite:
 2. **Each exercise declares which checks its naive solution fails**, and
    `verify` fails if the actual set differs by even one. The naive solutions are
    plausible, not straw men: `02-eval`'s gets every count right and only the
-   decision wrong, and `04-runbook`'s passes the clean run.
+   decision wrong, `04-runbook`'s passes the clean run, and `06-mcp`'s passes the
+   handshake and the end state after a single submit.
 3. **Every referee is mutation-tested.** `tests/test_engine.py` breaks each
    reference in a small, real way (a normalisation dropped, a z-score changed, a
    path assumption restored) and asserts the named check notices. A referee that
@@ -79,7 +99,7 @@ the table above and fails if this page and the repo disagree.
 ## Who it is for
 
 - **Someone moving into forward-deployed, solutions or deployment work.** You
-  can run all five tonight, offline, and find out which half of the job you have
+  can run all six tonight, offline, and find out which half of the job you have
   never done.
 - **A hiring manager.** One exercise is a 60-minute work sample with the rubric
   already written: the check list is the rubric, and it is the same for every
@@ -90,11 +110,11 @@ the table above and fails if this page and the repo disagree.
 ## What this is not
 
 Not a link list, not a course, not a tutorial. There is no prose to read before
-you start and no certificate at the end. The five exercises are not the whole
-job either: they are the five failures that are cheap to practise and expensive
-to meet for the first time in front of a customer.
+you start and no certificate at the end. The six exercises are not the whole job
+either: they are the failures that are cheap to practise and expensive to meet
+for the first time in front of a customer.
 
-## The job behind the five
+## The job behind the six
 
 [docs/the-job.md](docs/the-job.md) is the map: seven stages of a deployment, the
 failure each stage produces, the exercise that drills it, the five artefacts you
@@ -102,7 +122,7 @@ leave behind, and the ten questions to ask in the first hour on a new account.
 
 ## Adding an exercise
 
-`python3 -m range new 06-your-idea` scaffolds the directory. The bar is in
+`python3 -m range new 07-your-idea` scaffolds the directory. The bar is in
 [CONTRIBUTING.md](CONTRIBUTING.md), and it is one sentence: the reference passes
 every check, the naive solution fails exactly the checks the manifest declares,
 and `python3 -m range verify` stays green.

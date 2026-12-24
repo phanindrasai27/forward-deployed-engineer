@@ -1,0 +1,32 @@
+{
+  "activity": [],
+  "candidates": {
+    "C1": {
+      "email": "asha.rao@example.com",
+      "name": "Asha Rao",
+      "years": 6
+    },
+    "C2": {
+      "email": "vikram.menon@example.com",
+      "name": "Vikram Menon",
+      "years": 4
+    },
+    "C3": {
+      "email": "leela.iyer@example.com",
+      "name": "Leela Iyer",
+      "years": 9
+    }
+  },
+  "jobs": {
+    "J1": {
+      "client_id": "ACME",
+      "shortlist": [
+        "C1",
+        "C2"
+      ],
+      "stage": "sourcing",
+      "title": "Backend engineer"
+    }
+  },
+  "submissions": []
+}
