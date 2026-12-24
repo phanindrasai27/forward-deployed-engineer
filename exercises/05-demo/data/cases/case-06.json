@@ -1,0 +1,52 @@
+{
+  "expect": {
+    "by_status": {
+      "cancelled": 6,
+      "paid": 2
+    },
+    "total_paise": 869500
+  },
+  "id": "case-06",
+  "records": [
+    {
+      "amount_paise": 163700,
+      "id": "R001",
+      "status": "cancelled"
+    },
+    {
+      "amount_paise": 173300,
+      "id": "R002",
+      "status": "paid"
+    },
+    {
+      "amount_paise": 131300,
+      "id": "R003",
+      "status": "cancelled"
+    },
+    {
+      "amount_paise": 34500,
+      "id": "R004",
+      "status": "paid"
+    },
+    {
+      "amount_paise": 43800,
+      "id": "R005",
+      "status": "cancelled"
+    },
+    {
+      "amount_paise": 181400,
+      "id": "R006",
+      "status": "cancelled"
+    },
+    {
+      "amount_paise": 102900,
+      "id": "R007",
+      "status": "cancelled"
+    },
+    {
+      "amount_paise": 38600,
+      "id": "R008",
+      "status": "cancelled"
+    }
+  ]
+}

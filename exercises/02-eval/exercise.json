@@ -1,0 +1,16 @@
+{
+  "id": "02-eval",
+  "title": "The eval: deciding whether to ship a classifier on 48 usable items",
+  "minutes": 45,
+  "failure_mode": "The eval measures the demo instead of the customer's task: leaked test items, an untested queue reported as 0.0, and a point estimate that ships a system the interval cannot support",
+  "interface": "module",
+  "reference": "reference.py",
+  "naive": "naive.py",
+  "naive_fails": [
+    "dedupe",
+    "interval",
+    "per_class",
+    "verdict"
+  ],
+  "task": "A customer asks one question: should they ship their support classifier? You have their labelled sample in data/labelled.csv (id, text, label, split, dup_group, label_source), and the classifier itself as classifier.py in this exercise's directory, importable as `from classifier import predict`.\n\nWrite eval_report.json into the work directory with these keys: rows_labelled, rows_after_dedupe, rows_excluded_ambiguous, duplicate_rows_dropped, groups_spanning_splits, tune_size, test_size, test_ids, accuracy, wilson_low, wilson_high, per_class, verdict, reasons.\n\nThe rules, which are the customer's methodology rather than yours: a duplicate group is one item, and if it appears in both splits it belongs to tune and is removed from test, because a test set must contain nothing the tune set has seen; rows whose label is not one of Account, Billing, Bug, Other are excluded and counted, not guessed; accuracy is measured on the test split with a 95% Wilson interval; per_class reports n and accuracy for all four queues, and a queue with no test items reports accuracy null and a note rather than 0.0.\n\nverdict is \"ship\" only if the interval's lower bound is above 0.80 and every queue has at least 5 test items. Otherwise it is \"do not ship\", and reasons says which of those two things failed.\n\nRun it: python3 -m range check 02-eval --solution path/to/yours.py"
+}

@@ -1,0 +1,14 @@
+{
+  "cities": [
+    "Ahmedabad",
+    "Bengaluru",
+    "Chennai",
+    "Delhi",
+    "Hyderabad",
+    "Kochi",
+    "Kolkata",
+    "Mumbai",
+    "Pune"
+  ],
+  "note": "The only city spellings the customer's reporting accepts."
+}

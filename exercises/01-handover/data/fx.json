@@ -1,0 +1,9 @@
+{
+  "base": "INR",
+  "rates": {
+    "USD": 83.2,
+    "GBP": 105.4,
+    "EUR": 90.1
+  },
+  "note": "Rates the customer's finance team gave for this export."
+}

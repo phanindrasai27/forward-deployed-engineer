@@ -1,0 +1,17 @@
+{
+  "id": "03-drift",
+  "title": "The silent change: an upstream column keeps its name and changes its unit",
+  "minutes": 40,
+  "failure_mode": "A monitor that only compares schemas misses the day the values move, and a monitor that flags every difference gets muted before that day arrives",
+  "interface": "module",
+  "reference": "reference.py",
+  "naive": "naive.py",
+  "naive_fails": [
+    "flags",
+    "unit",
+    "additive",
+    "enum",
+    "clean_days"
+  ],
+  "task": "A customer's nightly sync writes one CSV per day into data/snapshots/, and their contract with the upstream vendor is in data/contract.json. Something changed upstream on one of the fourteen days and the customer did not hear about it.\n\nWrite drift_report.json into the work directory: {\"flagged_days\": [{\"day\": 9, \"changes\": [{\"kind\": \"\", \"column\": \"\", \"detail\": \"\"}]}], \"accepted_days\": [{\"day\": 4, \"reason\": \"\"}], \"clean_days\": [1, 2, 3]}. Every day must appear exactly once, as flagged, accepted or clean.\n\nThe contract is the rulebook, not a suggestion: an optional column may be added without notice, a new status value is allowed only if allowed_changes.announced_enum_values lists it, and a renamed column, a changed type or a changed unit is a break. A unit change shows up as a numeric column whose median moves by a factor of ten or more from the previous day, which is the one thing a schema comparison cannot see.\n\naccepted_days is for changes you saw and decided the contract allows, with the reason. A day you accept is not a day you ignore: the report has to say what you saw.\n\nRun it: python3 -m range check 03-drift --solution path/to/yours.py"
+}

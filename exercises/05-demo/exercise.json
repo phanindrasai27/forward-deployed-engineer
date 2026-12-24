@@ -1,0 +1,15 @@
+{
+  "id": "05-demo",
+  "title": "The demo: one command, a failing case first, and numbers that move",
+  "minutes": 30,
+  "failure_mode": "The demo that was written for the screenshot: green lines first, typed-in totals, and no way for the customer to tell it from one that never looks",
+  "interface": "dir",
+  "reference": "reference",
+  "naive": "naive",
+  "naive_fails": [
+    "failure_first",
+    "numbers",
+    "no_hardcoding"
+  ],
+  "task": "Your solution is a directory containing demo.py. Running `python3 demo.py <data directory>` must print one line per case and then a summary, and exit 0.\n\nThe data directory holds cases/*.json (each with id, records and expect) and checker.py, the customer's four checks, which you import and do not rewrite. Run every case through check_case.\n\nPrint format, exactly:\n  case <id>: FAIL <n> of <m> checks failed - <first detail>\n  case <id>: PASS\n  summary cases=<n> passed=<n> failed=<n> checks=<n> failed_checks=<n>\n\nThe failing case must be printed before any passing case. Every number in the summary must be computed from this run: the referee adds a case and runs the demo again, and the numbers have to move.\n\nRun it: python3 -m range check 05-demo --solution path/to/your/directory"
+}

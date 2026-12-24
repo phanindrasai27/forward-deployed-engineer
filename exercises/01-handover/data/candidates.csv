@@ -1,0 +1,45 @@
+candidate_id,name,email,phone,city,applied_on,expected_salary,stage,updated_at
+C0001,Kavya Iyer,candidate1.iyer@example.com,+919845000000,Hyderabad,2026-03-10,950000,Applied,2026-12-12
+C0002,Swati Krishnan,candidate2.krishnan@example.com,+919845000001,Ahmedabad,15/07/2026,2000000,Applied,2026-12-08
+C0003,Swati Patel,candidate3.patel@example.com,+919845000002,Delhi,2026-05-13,12L,Offer,2026-12-07
+C0004,Ananya Rao,candidate4.rao@example.com,+919845000003,Bangalore,2026-08-08,1500000,Offer,2026-12-18
+C0005,Deepa Pillai,candidate5.pillai@example.com,+919845000004,Chennai,2026-01-16,850000,Applied,2026-12-23
+C0006,Lakshmi Sethi  ,candidate6.sethi@example.com,+919845000005,Hyderabad,2026-04-17,850000,Interview,2026-12-23
+C0007,Naveen Menon,candidate7.menon@example.com,98450 00006,Kochi,2026-08-10,1500000,Screening,2026-12-05
+C0008,Meera Sethi,candidate8.sethi@example.com,+919845000007,Hyderabad,2026-09-02T00:00:00+05:30,1500000,Offer,2026-12-18
+C0009,Manoj Prasad,candidate9.prasad@example.com,+919845000008,Kochi,2026-04-14,"₹9,50,000",Screening,2026-12-17
+C0010,Añjali Rao,candidate10.sethi@example.com,+919845000009,Ahmedabad,2026-07-09,850000,Screening,2026-12-17
+C0011,Kavya Pillai,candidate11.pillai@example.com,+919845000010,BLR,2026-10-16,850000,Offer,2026-12-06
+C0012,Sneha Iyer,candidate12.iyer@example.com,+919845000011,Bengaluru,2026-12-05,1500000,Rejected,2026-12-03
+C0013,Manoj Gupta,,+919845000012,Mumbai,2026-02-19,600000,Interview,2026-12-11
+C0014,Lakshmi Bose  ,candidate14.bose@example.com,+919845000013,Kolkata,2026-10-07,600000,Screening,2026-12-20
+C0015,Ananya Das,candidate15.das@example.com,+919845000014,Kochi,12/09/2026,2000000,Screening,2026-12-13
+C0016,Ravi Patel,candidate16.patel@example.com,+919845000015,Mumbai,2026-09-12,$95k,Screening,2026-12-13
+C0017,Sneha Chandra,candidate17.chandra@example.com,+919845000016,Hyderabad,2026-04-03,850000,Applied,2026-12-13
+C0018,Suresh Kumar,candidate18.kumar@example.com,+91 98450 00017,Ahmedabad,2026-09-13,600000,Screening,2026-12-08
+C0019,Divya Nair,candidate19.nair@example.com,+919845000018,Bengaluru,2026-12-25T00:00:00+05:30,850000,Rejected,2026-12-18
+C0020,José Díaz,candidate20.kumar@example.com,+919845000019,Delhi,2026-12-20,1800000,Offer,2026-12-09
+C0021,Lakshmi Prasad,candidate21.prasad@example.com,+919845000020,Pune,2026-11-17,850000,Applied,2026-12-01
+C0022,Ananya Mehta,candidate22.mehta@example.com,+919845000021,bangalore,2026-05-23,2000000,Screening,2026-12-18
+C0023,Vikram Sharma,candidate23.sharma@example.com,+919845000022,Kochi,2026-07-14,850000,Interveiw,2026-12-05
+C0024,Divya Nair,candidate24.nair@example.com,+919845000023,Kochi,2026-12-14,£72k,Offer,2026-12-05
+C0025,Naveen Patel,candidate25.patel@example.com,+919845000024,Ahmedabad,2026-07-24,1200000,Offer,2026-12-04
+C0026,Arjun Varma,candidate26.varma@example.com,9845000025,Chennai,2026-10-03,2000000,Offer,2026-12-05
+C0027,Naveen Menon,candidate27.menon@example.com,+919845000026,Mumbai,20/12/2026,2400000,Applied,2026-12-21
+C0028,Manoj Mehta,candidate28.mehta@example.com,+919845000027,Pune,2026-11-22,2000000,Interview,2026-12-22
+C0029,Karthik Gupta  ,candidate29.gupta@example.com,+919845000028,Pune,2026-07-10,850000,Screening,2026-12-12
+C0030,Kavya Gupta,candidate30.gupta@example.com,+919845000029,Pune,,2000000,Rejected,2026-12-23
+C0031,Meera Das,candidate31.das@example.com,+919845000030,Pune,2026-12-09,"85,000 INR",Interview,2026-12-17
+C0032,Swati Pillai,candidate32.pillai@example.com,+919845000031,Pune,2026-08-04,2000000,Offer,2026-12-15
+C0033,Anjali Das,candidate33.das@example.com,+919845000032,Delhi,2026-10-04,950000,Interview,2026-12-15
+C0034,Kavya Rao,candidate34.rao@example.com,+919845000033,Kochi,2026-05-13,2000000,Interview,2026-12-17
+C0035,Rahul Iyer,candidate35.iyer@example.com,+919845000034,Bangalore ,2026-06-06,2400000,Applied,2026-12-22
+C0036,Anjali Rao,shared.identity@example.com,+919845099999,Kolkata,2026-06-05,2400000,Offer,2026-12-11
+C0037,Sneha Prasad,shared.identity@example.com,+919845099999,Kochi,2026-02-08,1800000,Rejected,2026-12-10
+C0038,Arjun Varma,candidate38.varma@example.com,+919845000037,Delhi,2026-11-11,2000000,Screening,2026-12-23
+C0039,Sneha Mehta,candidate39.mehta@example.com,+919845000038,Delhi,2026-09-21,1800000,Applied,2026-12-02
+C0040,Naveen Bose,candidate40.bose@example.com,+919845000039,Kochi,2026-02-26,2400000,Screening,2026-12-22
+C0005,Deepa Pillai,candidate5.pillai@example.com,+919845000004,Chennai,2026-01-16,850000,Screening,2026-12-30
+C0012,Sneha Iyer,candidate12.iyer@example.com,+919845000011,Bengaluru,2026-12-05,1500000,Screening,2026-12-30
+C0021,Lakshmi Prasad,candidate21.prasad@example.com,+919845000020,Pune,2026-11-17,850000,Screening,2026-12-30
+C0033,Anjali Das,candidate33.das@example.com,+919845000032,Delhi,2026-10-04,950000,Screening,2026-12-30

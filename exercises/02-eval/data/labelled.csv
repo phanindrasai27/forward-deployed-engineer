@@ -1,0 +1,286 @@
+id,text,label,split,dup_group,label_source
+T0050,Something is off with the money side of my account,Billing,test,g050,annotator
+T0076,The reports page is broken after the last update,Bug,tune,g076,annotator
+T0102,The settings page is broken after the last update,Bug,tune,g102,annotator
+T0040,The payment failed but the amount still shows as taken,Billing,test,g040,annotator
+T0111,I get an error when I try to export the settings report,Bug,tune,g111,annotator
+T0242,The dashboard shows a blank screen and an exception in the console,Bug,test,g103,annotator
+T0196,A quick question before we renew,Other,tune,g196,annotator
+T0227,I was charged twice for the reports plan and I want a refund,Billing,tune,g058,annotator
+T0188,Do you offer training for new users,Other,tune,g188,annotator
+T0172,"I cannot reset my password, the link expires immediately",Account,tune,g172,annotator
+T0244,The dashboard shows a blank screen and an exception in the console,Bug,test,g109,annotator
+T0096,The import page is broken after the last update,Bug,tune,g096,annotator
+T0245,It does not work after the update and nobody has replied yet,Bug,tune,g110,annotator
+T0093,This has been happening for three days now,Bug,tune,g093,annotator
+T0016,There is an extra charge on my billing statement this month,Billing,tune,g016,annotator
+T0262,Please close my old profile and keep the new one,Account,tune,g158,annotator
+T0270,I need to add a second user to my account,Account,tune,g176,annotator
+T0228,The payment failed but the amount still shows as taken,Billing,test,g060,annotator
+T0126,The dashboard shows a blank screen and an exception in the console,Bug,tune,g126,annotator
+T0251,The dashboard shows a blank screen and an exception in the console,Bug,tune,g127,annotator
+T0197,Do you offer training for new users,Other,tune,g197,annotator
+T0218,"The invoice for January is wrong, the amount does not match my plan",Billing,test,g037,annotator
+T0153,Please close my old profile and keep the new one,Account,test,g153,annotator
+T0241,Syncing stops halfway and the app has to be restarted,Bug,test,g097,annotator
+T0014,The statement I downloaded does not look right to me,Billing,test,g014,annotator
+T0035,The statement I downloaded does not look right to me,Billing,test,g035,annotator
+T0098,Syncing stops halfway and the app has to be restarted,Bug,test,g098,annotator
+T0238,The dashboard shows a blank screen and an exception in the console,Bug,test,g087,annotator
+T0193,What are your support hours on the weekend,Other,tune,g193,annotator
+T0148,Please close my old profile and keep the new one,Account,test,g148,annotator
+T0276,A quick question before we renew,Other,test,g189,annotator
+T0277,Where can I download the desktop client,Other,test,g191,annotator
+T0046,There is an extra charge on my billing statement this month,Billing,test,g046,annotator
+T0236,The app crashes every time I open the reports screen,Bug,tune,g080,annotator
+T0108,This has been happening for three days now,Bug,tune,g108,annotator
+T0180,"I cannot reset my password, the link expires immediately",Account,tune,g180,annotator
+T0281,A quick question before we renew,Other,test,g196,annotator
+T0139,Please update the email address on my profile,Account,test,g139,annotator
+T0252,This has been happening for three days now,Bug,test,g128,annotator
+T0067,"My card was charged after I cancelled, please refund the payment",Billing,tune,g067,annotator
+T0116,I get an error when I try to export the contacts report,Bug,tune,g116,annotator
+T0243,I get an error when I try to export the billing report,Bug,test,g107,annotator
+T0072,The payment failed but the amount still shows as taken,Billing,tune,g072,annotator
+T0215,I was charged twice for the settings plan and I want a refund,Billing,test,g032,annotator
+T0255,My login stopped working after I changed my phone,Account,tune,g140,annotator
+T0103,The dashboard shows a blank screen and an exception in the console,Bug,tune,g103,annotator
+T0005,"The invoice for May is wrong, the amount does not match my plan",Billing,tune,g005,annotator
+T0206,The statement I downloaded does not look right to me,Billing,test,g012,annotator
+T0031,The payment failed but the amount still shows as taken,Billing,test,g031,annotator
+T0150,Nobody can get into the shared login since yesterday,Account,test,g150,annotator
+T0269,"I cannot reset my password, the link expires immediately",Account,test,g173,annotator
+T0261,I need to add a second user to my account,Account,test,g156,annotator
+T0092,The app crashes every time I open the pipeline screen,Bug,tune,g092,annotator
+T0090,This has been happening for three days now,Bug,tune,g090,annotator
+T0273,Where can I download the desktop client,Other,test,g184,annotator
+T0025,I was charged twice for the import plan and I want a refund,Billing,tune,g025,annotator
+T0256,Please close my old profile and keep the new one,Account,tune,g142,annotator
+T0187,What are your support hours on the weekend,Other,tune,g187,annotator
+T0222,Something is off with the money side of my account,Billing,tune,g050,annotator
+T0068,Something is off with the money side of my account,Billing,tune,g068,annotator
+T0151,Please update the email address on my profile,Account,test,g151,annotator
+T0015,I was charged twice for the contacts plan and I want a refund,Billing,tune,g015,annotator
+T0041,"The invoice for March is wrong, the amount does not match my plan",Billing,test,g041,annotator
+T0186,Can you send me a case study for the pipeline team,Other,tune,g186,annotator
+T0225,There is an extra charge on my billing statement this month,Billing,test,g054,annotator
+T0161,The one time code never arrives so I cannot sign in,Account,tune,g161,annotator
+T0027,"The invoice for February is wrong, the amount does not match my plan",Billing,test,g027,annotator
+T0182,Can you send me a case study for the import team,Other,tune,g182,annotator
+T0271,I am locked out and the usual route does not help,Account,tune,g177,annotator
+T0265,I need to add a second user to my account,Account,test,g163,annotator
+T0117,It fails with a server error when I upload a file,Bug,test,g117,annotator
+T0192,Can you send me a case study for the contacts team,Other,tune,g192,annotator
+T0134,The import page is broken after the last update,Bug,test,g134,annotator
+T0140,My login stopped working after I changed my phone,Account,test,g140,annotator
+T0017,I was charged twice for the billing plan and I want a refund,Billing,tune,g017,annotator
+T0174,"I cannot reset my password, the link expires immediately",Account,tune,g174,annotator
+T0036,There is an extra charge on my billing statement this month,Billing,test,g036,annotator
+T0198,A quick question before we renew,Other,tune,g198,annotator
+T0109,The dashboard shows a blank screen and an exception in the console,Bug,tune,g109,annotator
+T0053,The payment failed but the amount still shows as taken,Billing,test,g053,annotator
+T0191,Where can I download the desktop client,Other,tune,g191,annotator
+T0080,The app crashes every time I open the reports screen,Bug,test,g080,annotator
+T0119,The dashboard shows a blank screen and an exception in the console,Bug,tune,g119,annotator
+T0167,Nobody can get into the shared login since yesterday,Account,test,g167,annotator
+T0020,I was charged twice for the settings plan and I want a refund,Billing,tune,g020,annotator
+T0171,My login stopped working after I changed my phone,Account,test,g171,annotator
+T0089,This has been happening for three days now,Bug,test,g089,annotator
+T0021,There is an extra charge on my billing statement this month,Billing,test,g021,annotator
+T0029,"My card was charged after I cancelled, please refund the payment",Billing,test,g029,annotator
+T0091,Syncing stops halfway and the app has to be restarted,Bug,tune,g091,annotator
+T0081,It does not work after the update and nobody has replied yet,Bug,tune,g081,annotator
+T0280,Just checking whether you are still active in this region,Other,test,g195,annotator
+T0144,I need to add a second user to my account,Account,test,g144,annotator
+T0147,My login stopped working after I changed my phone,Account,test,g147,annotator
+T0057,Something is off with the money side of my account,Billing,tune,g057,annotator
+T0166,I need to add a second user to my account,Account,tune,g166,annotator
+T0158,Please close my old profile and keep the new one,Account,test,g158,annotator
+T0263,Please update the email address on my profile,Account,test,g159,annotator
+T0097,Syncing stops halfway and the app has to be restarted,Bug,tune,g097,annotator
+T0145,My login stopped working after I changed my phone,Account,tune,g145,annotator
+T0282,A quick question before we renew,Other,test,g198,annotator
+T0278,What are your support hours on the weekend,Other,test,g193,annotator
+T0095,The pipeline page is broken after the last update,Bug,test,g095,annotator
+T0137,Please close my old profile and keep the new one,Account,test,g137,annotator
+T0247,The dashboard shows a blank screen and an exception in the console,Bug,test,g114,annotator
+T0284,My login is fine but the invoice is for the wrong account,unclear,test,g284,disputed
+T0257,My login stopped working after I changed my phone,Account,test,g145,annotator
+T0152,I am locked out and the usual route does not help,Account,test,g152,annotator
+T0209,I need a copy of the invoice for April for my accounts team,Billing,tune,g018,annotator
+T0085,Syncing stops halfway and the app has to be restarted,Bug,test,g085,annotator
+T0268,My login stopped working after I changed my phone,Account,tune,g171,annotator
+T0211,There is an extra charge on my billing statement this month,Billing,test,g023,annotator
+T0129,The dashboard shows a blank screen and an exception in the console,Bug,test,g129,annotator
+T0142,Please close my old profile and keep the new one,Account,test,g142,annotator
+T0189,A quick question before we renew,Other,tune,g189,annotator
+T0204,I need a copy of the invoice for February for my accounts team,Billing,tune,g007,annotator
+T0086,It fails with a server error when I upload a file,Bug,test,g086,annotator
+T0224,The payment failed but the amount still shows as taken,Billing,tune,g053,annotator
+T0160,I need to add a second user to my account,Account,tune,g160,annotator
+T0100,It fails with a server error when I upload a file,Bug,test,g100,annotator
+T0181,Do you offer training for new users,Other,tune,g181,annotator
+T0250,The settings page is broken after the last update,Bug,test,g125,annotator
+T0210,I was charged twice for the settings plan and I want a refund,Billing,test,g020,annotator
+T0079,The dashboard shows a blank screen and an exception in the console,Bug,tune,g079,annotator
+T0254,I get an error when I try to export the settings report,Bug,tune,g133,annotator
+T0135,The app crashes every time I open the contacts screen,Bug,tune,g135,annotator
+T0233,The statement I downloaded does not look right to me,Billing,test,g074,annotator
+T0004,I was charged twice for the settings plan and I want a refund,Billing,tune,g004,annotator
+T0087,The dashboard shows a blank screen and an exception in the console,Bug,tune,g087,annotator
+T0019,Something is off with the money side of my account,Billing,test,g019,annotator
+T0002,The statement I downloaded does not look right to me,Billing,test,g002,annotator
+T0274,Can you send me a case study for the billing team,Other,test,g185,annotator
+T0159,Please update the email address on my profile,Account,tune,g159,annotator
+T0201,I was charged twice for the pipeline plan and I want a refund,Billing,test,g001,annotator
+T0001,I was charged twice for the pipeline plan and I want a refund,Billing,tune,g001,annotator
+T0047,"My card was charged after I cancelled, please refund the payment",Billing,tune,g047,annotator
+T0248,I get an error when I try to export the contacts report,Bug,test,g116,annotator
+T0084,It fails with a server error when I upload a file,Bug,tune,g084,annotator
+T0034,I need a copy of the invoice for May for my accounts team,Billing,test,g034,annotator
+T0065,There is an extra charge on my billing statement this month,Billing,tune,g065,annotator
+T0219,I need a copy of the invoice for January for my accounts team,Billing,test,g042,annotator
+T0118,I get an error when I try to export the pipeline report,Bug,tune,g118,annotator
+T0246,The dashboard shows a blank screen and an exception in the console,Bug,tune,g112,annotator
+T0078,The app crashes every time I open the pipeline screen,Bug,test,g078,annotator
+T0033,There is an extra charge on my billing statement this month,Billing,test,g033,annotator
+T0202,I was charged twice for the settings plan and I want a refund,Billing,test,g004,annotator
+T0164,"I cannot reset my password, the link expires immediately",Account,test,g164,annotator
+T0099,I get an error when I try to export the billing report,Bug,tune,g099,annotator
+T0023,There is an extra charge on my billing statement this month,Billing,tune,g023,annotator
+T0007,I need a copy of the invoice for February for my accounts team,Billing,test,g007,annotator
+T0115,The app crashes every time I open the billing screen,Bug,tune,g115,annotator
+T0018,I need a copy of the invoice for April for my accounts team,Billing,test,g018,annotator
+T0124,The contacts page is broken after the last update,Bug,test,g124,annotator
+T0070,I was charged twice for the import plan and I want a refund,Billing,test,g070,annotator
+T0154,I am locked out and the usual route does not help,Account,tune,g154,annotator
+T0075,Something is off with the money side of my account,Billing,test,g075,annotator
+T0032,I was charged twice for the settings plan and I want a refund,Billing,tune,g032,annotator
+T0044,Something is off with the money side of my account,Billing,tune,g044,annotator
+T0009,I need a copy of the invoice for May for my accounts team,Billing,tune,g009,annotator
+T0045,There is an extra charge on my billing statement this month,Billing,tune,g045,annotator
+T0253,The dashboard shows a blank screen and an exception in the console,Bug,tune,g129,annotator
+T0049,"The invoice for January is wrong, the amount does not match my plan",Billing,tune,g049,annotator
+T0208,There is an extra charge on my billing statement this month,Billing,test,g016,annotator
+T0054,There is an extra charge on my billing statement this month,Billing,tune,g054,annotator
+T0195,Just checking whether you are still active in this region,Other,tune,g195,annotator
+T0217,The statement I downloaded does not look right to me,Billing,tune,g035,annotator
+T0039,There is an extra charge on my billing statement this month,Billing,test,g039,annotator
+T0011,"The invoice for June is wrong, the amount does not match my plan",Billing,test,g011,annotator
+T0146,My login stopped working after I changed my phone,Account,test,g146,annotator
+T0200,Just checking whether you are still active in this region,Other,tune,g200,annotator
+T0052,The payment failed but the amount still shows as taken,Billing,tune,g052,annotator
+T0026,There is an extra charge on my billing statement this month,Billing,tune,g026,annotator
+T0101,The dashboard shows a blank screen and an exception in the console,Bug,tune,g101,annotator
+T0082,The dashboard shows a blank screen and an exception in the console,Bug,tune,g082,annotator
+T0013,I need a copy of the invoice for June for my accounts team,Billing,tune,g013,annotator
+T0132,The pipeline page is broken after the last update,Bug,tune,g132,annotator
+T0175,"I cannot reset my password, the link expires immediately",Account,tune,g175,annotator
+T0048,I was charged twice for the pipeline plan and I want a refund,Billing,test,g048,annotator
+T0030,I was charged twice for the pipeline plan and I want a refund,Billing,tune,g030,annotator
+T0220,Something is off with the money side of my account,Billing,test,g044,annotator
+T0168,My login stopped working after I changed my phone,Account,tune,g168,annotator
+T0183,Can you send me a case study for the settings team,Other,tune,g183,annotator
+T0240,The import page is broken after the last update,Bug,test,g096,annotator
+T0178,The one time code never arrives so I cannot sign in,Account,test,g178,annotator
+T0239,It fails with a server error when I upload a file,Bug,test,g088,annotator
+T0094,The import page is broken after the last update,Bug,tune,g094,annotator
+T0170,Nobody can get into the shared login since yesterday,Account,tune,g170,annotator
+T0038,The statement I downloaded does not look right to me,Billing,test,g038,annotator
+T0083,It does not work after the update and nobody has replied yet,Bug,tune,g083,annotator
+T0260,My login stopped working after I changed my phone,Account,test,g155,annotator
+T0010,The payment failed but the amount still shows as taken,Billing,test,g010,annotator
+T0212,I was charged twice for the import plan and I want a refund,Billing,test,g025,annotator
+T0157,I am locked out and the usual route does not help,Account,tune,g157,annotator
+T0230,Something is off with the money side of my account,Billing,test,g068,annotator
+T0149,Please close my old profile and keep the new one,Account,tune,g149,annotator
+T0235,The dashboard shows a blank screen and an exception in the console,Bug,test,g079,annotator
+T0037,"The invoice for January is wrong, the amount does not match my plan",Billing,tune,g037,annotator
+T0177,I am locked out and the usual route does not help,Account,test,g177,annotator
+T0143,Please close my old profile and keep the new one,Account,tune,g143,annotator
+T0216,I need a copy of the invoice for May for my accounts team,Billing,tune,g034,annotator
+T0055,"The invoice for March is wrong, the amount does not match my plan",Billing,test,g055,annotator
+T0279,Do you offer training for new users,Other,test,g194,annotator
+T0069,I was charged twice for the reports plan and I want a refund,Billing,test,g069,annotator
+T0107,I get an error when I try to export the billing report,Bug,tune,g107,annotator
+T0226,"The invoice for March is wrong, the amount does not match my plan",Billing,tune,g055,annotator
+T0066,The payment failed but the amount still shows as taken,Billing,tune,g066,annotator
+T0213,"The invoice for February is wrong, the amount does not match my plan",Billing,tune,g027,annotator
+T0060,The payment failed but the amount still shows as taken,Billing,tune,g060,annotator
+T0272,The one time code never arrives so I cannot sign in,Account,tune,g178,annotator
+T0232,"The invoice for March is wrong, the amount does not match my plan",Billing,test,g071,annotator
+T0122,It fails with a server error when I upload a file,Bug,tune,g122,annotator
+T0058,I was charged twice for the reports plan and I want a refund,Billing,test,g058,annotator
+T0283,The app charged me and then crashed while I was paying,unclear,tune,g283,disputed
+T0138,My login stopped working after I changed my phone,Account,test,g138,annotator
+T0173,"I cannot reset my password, the link expires immediately",Account,tune,g173,annotator
+T0061,I was charged twice for the contacts plan and I want a refund,Billing,tune,g061,annotator
+T0249,The app crashes every time I open the import screen,Bug,test,g120,annotator
+T0088,It fails with a server error when I upload a file,Bug,tune,g088,annotator
+T0155,My login stopped working after I changed my phone,Account,tune,g155,annotator
+T0130,Syncing stops halfway and the app has to be restarted,Bug,test,g130,annotator
+T0169,I need to add a second user to my account,Account,tune,g169,annotator
+T0028,I was charged twice for the pipeline plan and I want a refund,Billing,test,g028,annotator
+T0259,Please close my old profile and keep the new one,Account,tune,g153,annotator
+T0077,The billing page is broken after the last update,Bug,test,g077,annotator
+T0024,Something is off with the money side of my account,Billing,tune,g024,annotator
+T0285,Nobody replies and the whole workspace is broken for my team,unclear,tune,g285,disputed
+T0008,I was charged twice for the pipeline plan and I want a refund,Billing,test,g008,annotator
+T0266,I need to add a second user to my account,Account,test,g165,annotator
+T0063,There is an extra charge on my billing statement this month,Billing,tune,g063,annotator
+T0074,The statement I downloaded does not look right to me,Billing,tune,g074,annotator
+T0012,The statement I downloaded does not look right to me,Billing,tune,g012,annotator
+T0123,The dashboard shows a blank screen and an exception in the console,Bug,tune,g123,annotator
+T0165,I need to add a second user to my account,Account,tune,g165,annotator
+T0221,There is an extra charge on my billing statement this month,Billing,test,g045,annotator
+T0043,The statement I downloaded does not look right to me,Billing,tune,g043,annotator
+T0267,Nobody can get into the shared login since yesterday,Account,test,g170,annotator
+T0205,I was charged twice for the pipeline plan and I want a refund,Billing,tune,g008,annotator
+T0136,I am locked out and the usual route does not help,Account,test,g136,annotator
+T0199,Do you have an office in Hyderabad,Other,tune,g199,annotator
+T0112,The dashboard shows a blank screen and an exception in the console,Bug,test,g112,annotator
+T0064,The statement I downloaded does not look right to me,Billing,test,g064,annotator
+T0162,Please update the email address on my profile,Account,tune,g162,annotator
+T0003,The payment failed but the amount still shows as taken,Billing,tune,g003,annotator
+T0156,I need to add a second user to my account,Account,tune,g156,annotator
+T0258,Please close my old profile and keep the new one,Account,tune,g148,annotator
+T0214,I was charged twice for the pipeline plan and I want a refund,Billing,test,g030,annotator
+T0176,I need to add a second user to my account,Account,test,g176,annotator
+T0203,"The invoice for May is wrong, the amount does not match my plan",Billing,test,g005,annotator
+T0121,This has been happening for three days now,Bug,tune,g121,annotator
+T0229,"My card was charged after I cancelled, please refund the payment",Billing,test,g067,annotator
+T0042,I need a copy of the invoice for January for my accounts team,Billing,tune,g042,annotator
+T0163,I need to add a second user to my account,Account,tune,g163,annotator
+T0179,I need to add a second user to my account,Account,test,g179,annotator
+T0234,Something is off with the money side of my account,Billing,tune,g075,annotator
+T0056,Something is off with the money side of my account,Billing,tune,g056,annotator
+T0113,It does not work after the update and nobody has replied yet,Bug,tune,g113,annotator
+T0141,Please close my old profile and keep the new one,Account,test,g141,annotator
+T0231,I was charged twice for the reports plan and I want a refund,Billing,tune,g069,annotator
+T0133,I get an error when I try to export the settings report,Bug,test,g133,annotator
+T0059,The payment failed but the amount still shows as taken,Billing,tune,g059,annotator
+T0207,The statement I downloaded does not look right to me,Billing,tune,g014,annotator
+T0114,The dashboard shows a blank screen and an exception in the console,Bug,tune,g114,annotator
+T0128,This has been happening for three days now,Bug,tune,g128,annotator
+T0022,The statement I downloaded does not look right to me,Billing,test,g022,annotator
+T0194,Do you offer training for new users,Other,tune,g194,annotator
+T0125,The settings page is broken after the last update,Bug,tune,g125,annotator
+T0051,The payment failed but the amount still shows as taken,Billing,tune,g051,annotator
+T0185,Can you send me a case study for the billing team,Other,tune,g185,annotator
+T0120,The app crashes every time I open the import screen,Bug,tune,g120,annotator
+T0104,The dashboard shows a blank screen and an exception in the console,Bug,test,g104,annotator
+T0110,It does not work after the update and nobody has replied yet,Bug,test,g110,annotator
+T0237,It does not work after the update and nobody has replied yet,Bug,test,g081,annotator
+T0105,I get an error when I try to export the billing report,Bug,tune,g105,annotator
+T0106,The dashboard shows a blank screen and an exception in the console,Bug,tune,g106,annotator
+T0127,The dashboard shows a blank screen and an exception in the console,Bug,test,g127,annotator
+T0264,Please update the email address on my profile,Account,test,g162,annotator
+T0006,I was charged twice for the import plan and I want a refund,Billing,tune,g006,annotator
+T0223,The payment failed but the amount still shows as taken,Billing,test,g051,annotator
+T0062,I need a copy of the invoice for March for my accounts team,Billing,test,g062,annotator
+T0131,The dashboard shows a blank screen and an exception in the console,Bug,test,g131,annotator
+T0275,Do you offer training for new users,Other,test,g188,annotator
+T0190,Where can I download the desktop client,Other,tune,g190,annotator
+T0071,"The invoice for March is wrong, the amount does not match my plan",Billing,tune,g071,annotator
+T0184,Where can I download the desktop client,Other,tune,g184,annotator
+T0073,The statement I downloaded does not look right to me,Billing,tune,g073,annotator

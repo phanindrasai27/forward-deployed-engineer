@@ -1,0 +1,20 @@
+{
+  "id": "01-handover",
+  "title": "The handover: an ATS export that must be cleaned without guessing",
+  "minutes": 45,
+  "failure_mode": "The customer's data does not look like the demo's data, and the fastest way to a clean-looking file is to drop the rows you cannot parse",
+  "interface": "module",
+  "reference": "reference.py",
+  "naive": "naive.py",
+  "naive_fails": [
+    "conservation",
+    "salary",
+    "cities",
+    "names",
+    "stages",
+    "duplicates",
+    "refusals",
+    "defect_counts"
+  ],
+  "task": "A recruiting agency exports its candidate pipeline from the ATS and asks you to make it reportable. In data/ you have candidates.csv, fx.json (currency rates) and cities.json (the only city spellings their reporting accepts).\n\nWrite three files into the work directory:\n\n1. candidates.clean.csv - the same nine columns, one row per candidate: name composed (NFC) and stripped, phone as +91 and ten digits, city one of cities.json, applied_on an ISO date, expected_salary a whole number of rupees, stage one of the five stages the agency uses.\n\n2. refused.json - a list of {\"candidate_id\", \"reason\"} for every row you will not clean, and why. A short list of honest refusals is the deliverable, not a failure.\n\n3. defects.json - {\"rows_in\", \"rows_cleaned\", \"rows_refused\", \"rows_dropped_duplicate\", \"defects\"} where defects counts rows by class: date_format, date_offset, salary_text, city_variant, name_whitespace, name_unicode, phone_format, stage_typo, duplicate_id, missing_required, ambiguous_identity.\n\nThe rules the agency stated: a candidate id that appears twice is one candidate and the later updated_at wins; two different candidate ids that share an email or a phone are not the same person and must not be merged; a row missing email or applied_on cannot be cleaned. Salary in another currency converts at the rates in fx.json. Defect counts are over the rows that end up in the clean file, except duplicate_id, missing_required and ambiguous_identity, which count rows the cleaning step dropped or refused.\n\nRun it: python3 -m range check 01-handover --solution path/to/yours.py"
+}

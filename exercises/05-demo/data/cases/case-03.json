@@ -1,0 +1,53 @@
+{
+  "expect": {
+    "by_status": {
+      "cancelled": 3,
+      "paid": 3,
+      "shipped": 2
+    },
+    "total_paise": 761300
+  },
+  "id": "case-03",
+  "records": [
+    {
+      "amount_paise": 68100,
+      "id": "R001",
+      "status": "cancelled"
+    },
+    {
+      "amount_paise": 126400,
+      "id": "R002",
+      "status": "paid"
+    },
+    {
+      "amount_paise": 141200,
+      "id": "R003",
+      "status": "paid"
+    },
+    {
+      "amount_paise": 81300,
+      "id": "R004",
+      "status": "cancelled"
+    },
+    {
+      "amount_paise": 102200,
+      "id": "R005",
+      "status": "shipped"
+    },
+    {
+      "amount_paise": 116700,
+      "id": "R006",
+      "status": "shipped"
+    },
+    {
+      "amount_paise": 24200,
+      "id": "R007",
+      "status": "cancelled"
+    },
+    {
+      "amount_paise": 101200,
+      "id": "R008",
+      "status": "paid"
+    }
+  ]
+}

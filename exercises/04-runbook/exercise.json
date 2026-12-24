@@ -1,0 +1,17 @@
+{
+  "id": "04-runbook",
+  "title": "The handover: an operator you will never meet runs it at 2am",
+  "minutes": 40,
+  "failure_mode": "The pipeline works on your machine, from your directory, once, and the person who has to run it gets a traceback and a runbook nobody executed",
+  "interface": "dir",
+  "reference": "reference",
+  "naive": "naive",
+  "naive_fails": [
+    "idempotent",
+    "path_independent",
+    "bad_input",
+    "runbook_runs",
+    "runbook_names_failure"
+  ],
+  "task": "Your solution is a directory, not a module. It must contain run.sh, pipeline.py and RUNBOOK.md.\n\nrun.sh takes two arguments: an input directory holding orders.csv, and an output directory. It writes summary.json there: {\"orders\": <rows>, \"revenue_paise\": <sum of amount_paise times qty over rows whose status is paid or shipped>, \"by_status\": {<status>: <count>}}.\n\nThe person running it is an operator who has never seen your code. So: it must work when called from any directory, running it twice must not double the totals, and a bad input must exit non-zero with one line naming the file and the problem rather than a traceback.\n\nRUNBOOK.md is part of the deliverable. Its first fenced sh block must be the command the operator copies, written as `bash run.sh <input> <output>`. That command is executed by the referee, so it has to be real. The runbook must also quote, verbatim up to the row number, the message the pipeline prints when the input is truncated.\n\nRun it: python3 -m range check 04-runbook --solution path/to/your/directory"
+}

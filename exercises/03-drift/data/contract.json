@@ -1,0 +1,36 @@
+{
+  "dataset": "accounts",
+  "columns": {
+    "account_id": {
+      "type": "string",
+      "required": true
+    },
+    "amount_paise": {
+      "type": "integer",
+      "unit": "paise",
+      "required": true
+    },
+    "status": {
+      "type": "enum",
+      "values": [
+        "active",
+        "paused",
+        "closed"
+      ],
+      "required": true
+    },
+    "created_on": {
+      "type": "date",
+      "required": true
+    }
+  },
+  "allowed_changes": {
+    "additive_optional_columns": true,
+    "announced_enum_values": {
+      "status": [
+        "on_hold"
+      ]
+    }
+  },
+  "notes": "An optional column may be added without notice. A new status value is allowed only if it is listed in allowed_changes.announced_enum_values. A renamed column, a changed type, or a changed unit is a break, and so is a column whose values move by a factor of ten or more."
+}
