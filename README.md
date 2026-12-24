@@ -1,0 +1,106 @@
+# A practice range for forward-deployed engineering
+
+Five exercises drawn from the ways a deployment actually fails: the customer's
+data, the eval, the silent upstream change, the handover, and the demo. Each one
+ships messy data with ground truth, a referee that scores your implementation
+offline in seconds, a reference solution that passes, and a naive solution that
+fails a declared set of checks.
+
+**Checkable is the point.** A repo you cannot verify is a repo you star and
+forget, so everything below is re-proved by one command.
+
+```sh
+git clone https://github.com/phanindrasai27/forward-deployed-engineer
+cd forward-deployed-engineer
+python3 -m range verify
+```
+
+Python 3.9 or newer. No dependencies, no network, no model, no API key. That
+command runs every exercise against its reference and against its naive
+solution, and fails if either drifts from what the repo claims.
+
+<!-- range:numbers -->
+| exercises | checks | checks the naive solutions fail |
+| --------- | ------ | ------------------------------- |
+| 5 | 34 | 25 |
+<!-- /range:numbers -->
+
+## The five
+
+| # | exercise | the failure it drills | checks |
+| - | -------- | --------------------- | ------ |
+| 01 | handover | the customer's export has four spellings of one city, two rows nobody can resolve, and `try/except: drop` is the fastest route to a clean-looking file | 10 |
+| 02 | eval | leaked test items, a queue nobody tested reported as 0.0, and a point estimate that ships what the interval cannot support | 7 |
+| 03 | drift | a column keeps its name and changes its unit, so the schema check sees nothing | 6 |
+| 04 | runbook | an operator runs it from another directory, twice, with a file that arrived truncated | 6 |
+| 05 | demo | five green lines, typed-in totals, and no way for the customer to tell it from a demo that never looks | 5 |
+
+## Do one now
+
+```sh
+python3 -m range show 01-handover
+```
+
+That prints the customer's brief and the checks you will be scored on. Write a
+file with `def solve(data_dir, work_dir)` that produces the artefacts the brief
+asks for, then:
+
+```sh
+python3 -m range check 01-handover --solution mine.py
+```
+
+You get one line per check, with the difference when it fails: `expected 36, got
+38`. The whole loop is under five minutes for the first exercise if you read the
+brief carefully, and the brief is the exercise.
+
+## Why the numbers hold
+
+Three mechanisms, all of them in the repo and all of them run by `verify` or the
+test suite:
+
+1. **The ground truth is recorded when the data is built, not recomputed by the
+   solution.** Each `data/make.py` writes down what it injected as it injects it.
+   The reference solution in `reference.py` is written independently and has
+   never read that truth, so the two agreeing is evidence rather than a
+   tautology.
+2. **Each exercise declares which checks its naive solution fails**, and
+   `verify` fails if the actual set differs by even one. The naive solutions are
+   plausible, not straw men: `02-eval`'s gets every count right and only the
+   decision wrong, and `04-runbook`'s passes the clean run.
+3. **Every referee is mutation-tested.** `tests/test_engine.py` breaks each
+   reference in a small, real way (a normalisation dropped, a z-score changed, a
+   path assumption restored) and asserts the named check notices. A referee that
+   cannot fail is decoration.
+
+The committed data is also checked against its generator, so the CSVs cannot
+drift from the code that explains them, and `tests/test_readme.py` recomputes
+the table above and fails if this page and the repo disagree.
+
+## Who it is for
+
+- **Someone moving into forward-deployed, solutions or deployment work.** You
+  can run all five tonight, offline, and find out which half of the job you have
+  never done.
+- **A hiring manager.** One exercise is a 60-minute work sample with the rubric
+  already written: the check list is the rubric, and it is the same for every
+  candidate.
+- **A team.** The referees are small enough to adapt into an internal readiness
+  check for the parts of the job your team keeps getting wrong.
+
+## What this is not
+
+Not a link list, not a course, not a tutorial. There is no prose to read before
+you start and no certificate at the end. The five exercises are not the whole
+job either: they are the five failures that are cheap to practise and expensive
+to meet for the first time in front of a customer.
+
+## Adding an exercise
+
+`python3 -m range new 06-your-idea` scaffolds the directory. The bar is in
+[CONTRIBUTING.md](CONTRIBUTING.md), and it is one sentence: the reference passes
+every check, the naive solution fails exactly the checks the manifest declares,
+and `python3 -m range verify` stays green.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
