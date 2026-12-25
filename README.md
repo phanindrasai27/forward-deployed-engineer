@@ -152,8 +152,8 @@ does not need a maintainer's judgement to be checked, only to be read.
 
 The ask is not a queue of wishes. Open issues are the shortest path:
 [good first issues](https://github.com/phanindrasai27/forward-deployed-engineer/labels/good%20first%20issue)
-are concrete asks with the acceptance written into them, one per way of
-contributing. The bar itself is one sentence, in
+are concrete asks with the acceptance written into them, at least one for each
+way of contributing. The bar itself is one sentence, in
 [CONTRIBUTING.md](CONTRIBUTING.md): the reference passes every check, the naive
 solution fails exactly the checks the manifest declares, and
 `python3 -m range verify` stays green.
