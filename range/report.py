@@ -20,6 +20,23 @@ def outcome_table(exercise, outcomes):
     return _table(rows)
 
 
+def prove_table(exercise, reference, naive):
+    declared = set(exercise.naive_fails)
+    by_id = {out.check_id: out for out in naive}
+    rows = [("check", "reference", "naive", "manifest"), ("-----", "---------", "-----", "--------")]
+    for out in reference:
+        other = by_id.get(out.check_id)
+        rows.append(
+            (
+                out.check_id,
+                "pass" if out.ok else "FAIL",
+                "pass" if other is not None and other.ok else "FAIL",
+                "naive fails this" if out.check_id in declared else "",
+            )
+        )
+    return _table(rows)
+
+
 def verify_table(results):
     rows = [("exercise", "checks", "reference", "naive", "naive fails"), ("--------", "------", "---------", "-----", "-----------")]
     for ex, ref, naive in results:

@@ -37,6 +37,13 @@ class ExerciseManifest(unittest.TestCase):
                     self.assertTrue(os.path.exists(exercise.solution(kind)), "no %s" % kind)
                 self.assertTrue(exercise.naive_fails, "the manifest declares no naive failures")
 
+    def test_every_exercise_has_a_mutation(self):
+        """A referee nobody has tried to fool is decoration, so every exercise
+        carries at least one small, real mistake it has to notice."""
+        covered = {entry[0] for entry in RefereesCanFail.MUTATIONS}
+        missing = [exercise.id for exercise in spec.discover(EXERCISES) if exercise.id not in covered]
+        self.assertEqual(missing, [], "these exercises have no mutation in RefereesCanFail.MUTATIONS")
+
 
 class DataMatchesItsGenerator(unittest.TestCase):
     """The committed data is what data/make.py builds, so the truth cannot drift."""
@@ -149,6 +156,39 @@ class RefereesCanFail(unittest.TestCase):
                     shutil.rmtree(work, ignore_errors=True)
                 failed = {outcome.check_id for outcome in outcomes if not outcome.ok}
                 self.assertIn(check_id, failed, "the mutation was not caught by %s" % check_id)
+
+
+class AlternativesPass(unittest.TestCase):
+    """A second solution with a different design is the evidence that a referee
+    scores the artefact and not one implementation. Anything under
+    exercises/<id>/alternatives/ has to pass every check."""
+
+    def test_alternatives_pass_every_check(self):
+        for exercise in spec.discover(EXERCISES):
+            folder = os.path.join(exercise.root, "alternatives")
+            if not os.path.isdir(folder):
+                continue
+            for name in sorted(os.listdir(folder)):
+                if name.startswith("."):
+                    continue
+                with self.subTest(exercise=exercise.id, alternative=name):
+                    outcomes, _ = runner.run(exercise, os.path.join(folder, name))
+                    failed = ["%s (%s)" % (out.check_id, out.detail) for out in outcomes if not out.ok]
+                    self.assertEqual(failed, [], "the alternative fails checks the reference passes")
+
+
+class Translations(unittest.TestCase):
+    """The numbers on the front page are recomputed from the repo. A translated
+    copy of that table cannot be, so translations link to it instead."""
+
+    def test_translations_do_not_carry_the_numbers(self):
+        for name in sorted(os.listdir(ROOT)):
+            if not name.startswith("README.") or name == "README.md" or not name.endswith(".md"):
+                continue
+            with self.subTest(page=name):
+                with open(os.path.join(ROOT, name), encoding="utf-8") as fh:
+                    text = fh.read()
+                self.assertNotIn("range:numbers", text, "%s copies the numbers block, which cannot be checked" % name)
 
 
 if __name__ == "__main__":

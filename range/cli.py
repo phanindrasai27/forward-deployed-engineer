@@ -31,6 +31,11 @@ def cmd_list(args):
 def cmd_check(args):
     ex = _find(args.exercise)
     solution = args.solution or ex.solution("reference")
+    if not os.path.exists(solution):
+        raise SystemExit(
+            "no solution at %s. Give a file that exists, or leave --solution out to score the reference: %s"
+            % (solution, ex.solution("reference"))
+        )
     outcomes, _ = runner.run(ex, solution, keep=args.keep)
     print(report.outcome_table(ex, outcomes))
     return 0 if all(o.ok for o in outcomes) else 1
@@ -52,6 +57,32 @@ def cmd_show(args):
     print("solution: a module with solve(data_dir, work_dir), or a directory, as the task says.")
     print("score it: python3 -m range check %s --solution path/to/yours" % ex.id)
     return 0
+
+
+def cmd_prove(args):
+    ex = _find(args.exercise)
+    reference, _ = runner.run(ex, ex.solution("reference"))
+    naive, _ = runner.run(ex, ex.solution("naive"))
+    print(report.prove_table(ex, reference, naive))
+    print()
+    declared = sorted(ex.naive_fails)
+    actual = sorted(out.check_id for out in naive if not out.ok)
+    broken = [out for out in reference if not out.ok]
+    for out in broken:
+        print("FAIL the reference fails %s: %s" % (out.check_id, out.detail))
+    print("declared naive failures: %s" % (", ".join(declared) or "none"))
+    print("actual naive failures:   %s" % (", ".join(actual) or "none"))
+    print()
+    if declared == actual:
+        print("the manifest matches the naive solution")
+    else:
+        missing = [check for check in actual if check not in declared]
+        extra = [check for check in declared if check not in actual]
+        if missing:
+            print("add to naive_fails in exercise.json: %s" % ", ".join(missing))
+        if extra:
+            print("in naive_fails, but the naive solution passes it: %s" % ", ".join(extra))
+    return 0 if declared == actual and not broken else 1
 
 
 def cmd_verify(args):
@@ -106,6 +137,7 @@ def cmd_new(args):
         )
     print("wrote %s" % target)
     print("next: data/make.py, referee.py, reference.py, naive.py, NOTES.md")
+    print("then register it: a data test and a mutation in tests/test_engine.py, and the README table.")
     print("the bar is in CONTRIBUTING.md: the reference passes, the naive fails exactly what the manifest declares.")
     return 0
 
@@ -129,6 +161,10 @@ def main(argv=None):
 
     p_verify = sub.add_parser("verify", help="re-prove every exercise: reference passes, naive fails what it declares")
     p_verify.set_defaults(func=cmd_verify)
+
+    p_prove = sub.add_parser("prove", help="one exercise: every check against the reference and the naive, and the manifest")
+    p_prove.add_argument("exercise")
+    p_prove.set_defaults(func=cmd_prove)
 
     p_new = sub.add_parser("new", help="scaffold a new exercise")
     p_new.add_argument("exercise")
