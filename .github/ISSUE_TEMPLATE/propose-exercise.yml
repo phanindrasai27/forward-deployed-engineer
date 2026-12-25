@@ -1,0 +1,66 @@
+name: Propose an exercise
+description: A seventh drill, in a domain the six cover or in a new one
+title: "exercise: "
+labels: ["type: exercise"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An exercise is a customer brief, data with recorded ground truth, a referee
+        that scores the artefacts, a reference that passes, and a naive solution
+        that fails a declared set of checks. CONTRIBUTING.md has the file list and
+        the registration steps.
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Existing domain or a new one
+      options:
+        - Existing domain (data handover, eval, drift, runbook, demo, MCP)
+        - New domain (see docs/domains.md)
+    validations:
+      required: true
+  - type: input
+    id: domain-name
+    attributes:
+      label: The domain
+      description: One of the six, or the customer system for a new domain.
+      placeholder: drift
+    validations:
+      required: true
+  - type: textarea
+    id: published
+    attributes:
+      label: The published workflow this is drawn from
+      description: A link to the rules somebody outside this repo wrote down, and the one line in it that the exercise turns on. For an existing domain, link the exercise it sits next to instead.
+      placeholder: https://docs.stripe.com/webhooks, which says events are retried for up to three days and the endpoint has to tolerate a duplicate.
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: The failure, in two sentences
+      description: What the customer loses. A double submission, a revoked account, a number that is wrong by a factor of a hundred. Not "the code is messy".
+    validations:
+      required: true
+  - type: textarea
+    id: artefact
+    attributes:
+      label: The artefact the referee scores
+      description: The files or end state a solution produces, and what the referee reads.
+      placeholder: The customer's store after a batch of webhook events, not the log line.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Three checks a first version could carry
+      description: One per line, each naming a difference it would print.
+    validations:
+      required: true
+  - type: textarea
+    id: naive
+    attributes:
+      label: What the plausible twenty-minute solution does
+      description: It has to be a real attempt, not a straw man. Which checks does it pass, and which does it fail?
+    validations:
+      required: true

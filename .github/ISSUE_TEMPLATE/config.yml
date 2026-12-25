@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to contribute
+    url: https://github.com/phanindrasai27/forward-deployed-engineer/blob/main/CONTRIBUTING.md
+    about: The bar, the five ways to add to the range, and the commands.
+  - name: Adding a check, step by step
+    url: https://github.com/phanindrasai27/forward-deployed-engineer/blob/main/docs/adding-a-check.md
+    about: The cheapest contribution, walked through with the real output of each command.
+  - name: Domains the range wants next
+    url: https://github.com/phanindrasai27/forward-deployed-engineer/blob/main/docs/domains.md
+    about: Three customer systems with published rules, and the checks a first exercise could carry.

@@ -19,6 +19,10 @@ Python 3.9 or newer. No dependencies, no network, no model, no API key. That
 command runs every exercise against its reference and against its naive
 solution, and fails if either drifts from what the repo claims.
 
+The range is built to be added to as well as read: a check, an exercise, or a
+broken exercise is a contribution, and [CONTRIBUTING.md](CONTRIBUTING.md) is the
+whole path from clone to pull request.
+
 <!-- range:numbers -->
 | exercises | checks | checks the naive solutions fail |
 | --------- | ------ | ------------------------------- |
@@ -120,12 +124,39 @@ for the first time in front of a customer.
 failure each stage produces, the exercise that drills it, the five artefacts you
 leave behind, and the ten questions to ask in the first hour on a new account.
 
-## Adding an exercise
+## Contribute a drill
 
-`python3 -m range new 07-your-idea` scaffolds the directory. The bar is in
-[CONTRIBUTING.md](CONTRIBUTING.md), and it is one sentence: the reference passes
-every check, the naive solution fails exactly the checks the manifest declares,
-and `python3 -m range verify` stays green.
+Six exercises is where this starts, not where it stops. A range gets better the
+way a real one does: somebody who has met a failure adds the drill for it. Every
+addition is proved by the same command that proves the six, so a contribution
+does not need a maintainer's judgement to be checked, only to be read.
+
+- **One check on an existing exercise.** The cheapest contribution, and the one
+  that most often comes from someone who knows the domain. The naive solution
+  fails a declared number of checks, and a good new check makes the exercise
+  harder to pass by accident. [docs/adding-a-check.md](docs/adding-a-check.md)
+  walks the whole path, with the real output of each command.
+- **An exercise in a domain the six already cover:** data handover, eval, drift,
+  runbook, demo, MCP. Follow the shape of the one next to it.
+  `python3 -m range new 07-your-idea` writes the skeleton.
+- **An exercise in a new domain.** [docs/domains.md](docs/domains.md) names the
+  three the range wants next, each with the published workflow it is drawn from:
+  billing webhooks, identity provisioning, and support SLAs.
+- **A broken exercise.** If you can make a check pass when it should fail, that
+  is the report we want. The reproduction is the contribution, and the check it
+  produces is worth more than ten that pass.
+- **A second solution that passes every check**, a translation of this page, or
+  a change to the scorer and the runner. The first two are the evidence that the
+  range scores artefacts rather than one implementation, and the third is how
+  the loop gets shorter.
+
+The ask is not a queue of wishes. Open issues are the shortest path:
+[good first issues](https://github.com/phanindrasai27/forward-deployed-engineer/labels/good%20first%20issue)
+are concrete asks with the acceptance written into them, one per way of
+contributing. The bar itself is one sentence, in
+[CONTRIBUTING.md](CONTRIBUTING.md): the reference passes every check, the naive
+solution fails exactly the checks the manifest declares, and
+`python3 -m range verify` stays green.
 
 ## Licence
 

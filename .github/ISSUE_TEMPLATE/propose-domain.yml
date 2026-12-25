@@ -1,0 +1,52 @@
+name: Propose a domain
+description: A customer system the range should cover, with published rules
+title: "domain: "
+labels: ["type: domain"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A domain is a customer system with published rules, a failure a deployment
+        meets there, and an artefact a referee can score. docs/domains.md has the
+        three the range wants next and the bar a new one has to meet.
+  - type: input
+    id: name
+    attributes:
+      label: The domain
+      placeholder: Billing webhooks
+    validations:
+      required: true
+  - type: textarea
+    id: published
+    attributes:
+      label: The published workflow
+      description: Links to the vendor documentation or the specification that states how the system behaves. Two links is plenty.
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: The failure
+      description: What goes wrong in a deployment here, and what the customer loses.
+    validations:
+      required: true
+  - type: textarea
+    id: artefact
+    attributes:
+      label: The artefact an exercise would score
+      description: The end state a solution produces and a referee could read.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Three checks a first version could carry
+    validations:
+      required: true
+  - type: textarea
+    id: naive
+    attributes:
+      label: The plausible twenty-minute solution
+      description: What it gets right, and which of those checks it fails.
+    validations:
+      required: true

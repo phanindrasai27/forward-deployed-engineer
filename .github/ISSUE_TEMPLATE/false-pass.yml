@@ -1,0 +1,49 @@
+name: A check that passes when it should fail
+description: You found a solution that is wrong and still scores full marks
+title: "false pass: "
+labels: ["type: false pass"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the report this repo exists to receive. A check that passes a wrong
+        solution is a bug in the exercise, and the reproduction is the contribution.
+        You do not need a fix.
+  - type: input
+    id: exercise
+    attributes:
+      label: Which exercise
+      placeholder: 06-mcp
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: The wrong solution
+      description: A patch against the reference, a file, or the exact edits. If it is long, paste the part that matters and say what the rest is.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: The command and its output
+      description: What you ran, and the full check table it printed.
+      placeholder: |
+        python3 -m range check 06-mcp --solution wrong/
+        handshake pass ... single_submission pass
+    validations:
+      required: true
+  - type: textarea
+    id: should-catch
+    attributes:
+      label: Which check should have caught it, and what it should have said
+      description: The check id, the artefact it reads, and the difference it should print.
+    validations:
+      required: true
+  - type: textarea
+    id: customer
+    attributes:
+      label: What the customer loses
+      description: One sentence. If nobody loses anything, this may be a style preference rather than a bug.
+    validations:
+      required: true

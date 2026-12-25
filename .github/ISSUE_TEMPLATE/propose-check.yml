@@ -1,0 +1,61 @@
+name: Propose a check
+description: Add one more question a referee asks about an exercise's artefacts
+title: "check: "
+labels: ["type: check"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A check is a question about the artefacts a solution produced. The path is
+        in [docs/adding-a-check.md](https://github.com/phanindrasai27/forward-deployed-engineer/blob/main/docs/adding-a-check.md),
+        and the short version is in CONTRIBUTING.md.
+
+        You do not need to have written the check yet. A precise description of the
+        wrong answer it catches is enough to start.
+  - type: input
+    id: exercise
+    attributes:
+      label: Which exercise
+      description: The id from `python3 -m range list`.
+      placeholder: 03-drift
+    validations:
+      required: true
+  - type: textarea
+    id: wrong-answer
+    attributes:
+      label: The wrong answer the check catches
+      description: Describe a solution that passes every check today and is still wrong for the customer. Be concrete about what it produces.
+      placeholder: A report that records both accepted changes as "looked at, fine" passes additive and enum today, so the report never says what was accepted.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: What the check should ask
+      description: The artefact it reads, the expected value, and the difference it should print when the answer is wrong.
+      placeholder: |
+        Reads drift_report.json. For each day in truth["accepted"], the reason must
+        name what was accepted (the added column, the new status value), and the two
+        reasons must differ. Failure detail: "day 4's reason does not name notes".
+    validations:
+      required: true
+  - type: dropdown
+    id: naive
+    attributes:
+      label: What the naive solution does with it
+      description: Run `python3 -m range prove <exercise>` after adding the check. If you have not run it, say so.
+      options:
+        - The naive solution fails it, so naive_fails changes
+        - The naive solution passes it, so the manifest stays as it is
+        - Not run yet
+    validations:
+      required: true
+  - type: checkboxes
+    id: bar
+    attributes:
+      label: The bar
+      options:
+        - label: I read the exercise's brief and NOTES.md, and the rule I am checking is in one of them.
+          required: true
+        - label: The check reads the recorded ground truth, not the reference solution's logic.
+          required: true
