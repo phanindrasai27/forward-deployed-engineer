@@ -38,7 +38,7 @@ python3 -m unittest discover -s tests -v   # the engine, the data, the README
 No dependencies. Python 3.9 or newer. Nothing here touches the network, the
 clock or the machine it runs on.
 
-Three commands do the rest of the work:
+A few commands do the rest of the work:
 
 ```sh
 python3 -m range list                  # the exercises, in order
@@ -112,15 +112,17 @@ things:
 | `naive.py` (or a directory) | the plausible twenty-minute attempt, not a straw man. It should pass the checks that are arithmetic and fail the ones that are judgement. |
 | `NOTES.md` | four short sections: the failure mode, what a good answer does, what the naive solution does, what the referee checks. No marketing. |
 
-Then register it. Three places, and the suite fails if you miss one:
+Then register it. Two places, and the suite fails if you miss either:
 
-- `tests/test_engine.py`, `DataMatchesItsGenerator`: a test that rebuilds your
-  data and compares it to the committed files.
 - `tests/test_engine.py`, `MUTATIONS`: one small, real mistake in your
   reference, and the check that must notice it. A referee nobody has tried to
-  fool is decoration.
+  fool is decoration, and the suite fails when an exercise has no mutation.
 - `README.md`: the row in the table of exercises, and the totals block. The
   README test recomputes both from the repo.
+
+The committed data needs no registration: `DataMatchesItsGenerator` rebuilds
+every exercise's `data/make.py` in a temporary copy and fails unless the files
+it writes are byte for byte the files in the repo.
 
 Name the exercise with a number and a domain, the way the six are named
 (`07-billing`, `08-provisioning`). The number is the reading order, not a rank.

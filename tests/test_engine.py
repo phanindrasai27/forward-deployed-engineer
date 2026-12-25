@@ -3,10 +3,9 @@ and every referee can fail on a solution that is nearly right."""
 
 from __future__ import annotations
 
-import csv
-import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -46,76 +45,48 @@ class ExerciseManifest(unittest.TestCase):
 
 
 class DataMatchesItsGenerator(unittest.TestCase):
-    """The committed data is what data/make.py builds, so the truth cannot drift."""
+    """Every exercise's committed data is exactly what `python3 data/make.py`
+    writes, so the truth cannot drift from the code that explains it. A new
+    exercise is covered without registering anything."""
 
-    def test_01_handover(self):
-        from range.runner import load_module
+    def test_every_exercise_rebuilds_to_its_committed_data(self):
+        for exercise in spec.discover(EXERCISES):
+            with self.subTest(exercise=exercise.id):
+                work = tempfile.mkdtemp()
+                try:
+                    copy = os.path.join(work, exercise.id)
+                    shutil.copytree(exercise.root, copy, ignore=shutil.ignore_patterns("__pycache__"))
+                    generator = os.path.join(copy, "data", "make.py")
+                    self.assertTrue(os.path.exists(generator), "no data/make.py")
+                    proc = subprocess.run(
+                        [sys.executable, generator], cwd=copy, capture_output=True, text=True, timeout=120
+                    )
+                    self.assertEqual(
+                        proc.returncode,
+                        0,
+                        "data/make.py exited %d: %s" % (proc.returncode, (proc.stderr or "").strip()[:500]),
+                    )
+                    built = self._tree(os.path.join(copy, "data"))
+                    committed = self._tree(os.path.join(exercise.root, "data"))
+                    self.assertEqual(
+                        sorted(built), sorted(committed), "the generator writes a different set of files"
+                    )
+                    for name in sorted(committed):
+                        self.assertEqual(built[name], committed[name], "%s is not what data/make.py writes" % name)
+                finally:
+                    shutil.rmtree(work, ignore_errors=True)
 
-        folder = os.path.join(EXERCISES, "01-handover", "data")
-        make = load_module(os.path.join(folder, "make.py"), "make_handover")
-        rows, _ = make.build()
-        with open(os.path.join(folder, "candidates.csv"), newline="", encoding="utf-8") as fh:
-            committed = list(csv.DictReader(fh))
-        self.assertEqual(committed, [{key: str(value) for key, value in row.items()} for row in rows])
-
-    def test_02_eval(self):
-        from range.runner import load_module
-
-        folder = os.path.join(EXERCISES, "02-eval", "data")
-        make = load_module(os.path.join(folder, "make.py"), "make_eval")
-        rows, _ = make.build()
-        with open(os.path.join(folder, "labelled.csv"), newline="", encoding="utf-8") as fh:
-            committed = list(csv.DictReader(fh))
-        self.assertEqual(committed, [{key: str(value) for key, value in row.items()} for row in rows])
-
-    def test_03_drift(self):
-        from range.runner import load_module
-
-        folder = os.path.join(EXERCISES, "03-drift", "data")
-        make = load_module(os.path.join(folder, "make.py"), "make_drift")
-        days, _ = make.build()
-        snapshots = os.path.join(folder, "snapshots")
-        names = sorted(os.listdir(snapshots))
-        self.assertEqual(len(names), len(days))
-        for index, rows in enumerate(days, start=1):
-            with open(os.path.join(snapshots, "day-%02d.csv" % index), newline="", encoding="utf-8") as fh:
-                committed = list(csv.DictReader(fh))
-            self.assertEqual(committed, [{key: str(value) for key, value in row.items()} for row in rows])
-
-    def test_04_runbook(self):
-        from range.runner import load_module
-
-        folder = os.path.join(EXERCISES, "04-runbook", "data")
-        make = load_module(os.path.join(folder, "make.py"), "make_runbook")
-        rows, _ = make.build()
-        with open(os.path.join(folder, "orders.csv"), newline="", encoding="utf-8") as fh:
-            committed = list(csv.DictReader(fh))
-        self.assertEqual(committed, [{key: str(value) for key, value in row.items()} for row in rows])
-
-    def test_05_demo(self):
-        from range.runner import load_module
-
-        folder = os.path.join(EXERCISES, "05-demo", "data")
-        make = load_module(os.path.join(folder, "make.py"), "make_demo")
-        cases, _ = make.build()
-        written = os.path.join(folder, "cases")
-        names = sorted(os.listdir(written))
-        self.assertEqual(len(names), len(cases))
-        for case in cases:
-            with open(os.path.join(written, "%s.json" % case["id"]), encoding="utf-8") as fh:
-                self.assertEqual(json.load(fh), case)
-
-
-    def test_06_mcp(self):
-        from range.runner import load_module
-
-        folder = os.path.join(EXERCISES, "06-mcp", "data")
-        make = load_module(os.path.join(folder, "make.py"), "make_mcp")
-        store, tokens = make.build()
-        with open(os.path.join(folder, "store.json"), encoding="utf-8") as fh:
-            self.assertEqual(json.load(fh), store)
-        with open(os.path.join(folder, "tokens.json"), encoding="utf-8") as fh:
-            self.assertEqual(json.load(fh), tokens)
+    @staticmethod
+    def _tree(folder):
+        found = {}
+        for root, _, names in os.walk(folder):
+            for name in names:
+                if name.endswith(".pyc"):
+                    continue
+                path = os.path.join(root, name)
+                with open(path, "rb") as fh:
+                    found[os.path.relpath(path, folder)] = fh.read()
+        return found
 
 
 class RefereesCanFail(unittest.TestCase):

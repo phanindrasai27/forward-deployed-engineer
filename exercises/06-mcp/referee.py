@@ -78,6 +78,11 @@ class Client:
             self.proc.wait(timeout=5)
         except subprocess.TimeoutExpired:
             self.proc.kill()
+        for stream in (self.proc.stdout, self.proc.stderr):
+            try:
+                stream.close()
+            except (BrokenPipeError, ValueError):
+                pass
 
 
 def payload(response):

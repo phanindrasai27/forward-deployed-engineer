@@ -134,10 +134,11 @@ AssertionError: Tuples differ: (6, 40, 29) != (6, 41, 30) : the README numbers a
 AssertionError: {'01': 10, '02': 7, '03': 6, ...} != {'01': 10, '02': 7, '03': 7, ...} : the per-exercise table disagrees with the repo
 ```
 
-Two places in `README.md`, both inside the table of exercises:
+Two places in `README.md`:
 
-- the `03` row: `6` becomes `7`
-- the totals block under `range:numbers`: `6 | 40 | 29` becomes `6 | 41 | 30`
+- the `03` row of the table of exercises: `6` becomes `7`
+- the totals block between `<!-- range:numbers -->` and `<!-- /range:numbers -->`:
+  `6 | 40 | 29` becomes `6 | 41 | 30`
 
 Fix both, run the tests again, and they pass. The test recomputes the numbers
 from the repo, so the page cannot drift from the code. Do not edit the test.
