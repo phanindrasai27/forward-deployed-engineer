@@ -132,20 +132,32 @@ class RefereesCanFail(unittest.TestCase):
 class AlternativesPass(unittest.TestCase):
     """A second solution with a different design is the evidence that a referee
     scores the artefact and not one implementation. Anything under
-    exercises/<id>/alternatives/ has to pass every check."""
+    exercises/<id>/alternatives/ has to pass every check, and a directory there
+    that holds nothing is a failure rather than a green tick.
+
+    No exercise has one yet: the first is issue #9. Until then this test skips,
+    because a slot with nothing in it proves nothing, and a pass would say it
+    did."""
 
     def test_alternatives_pass_every_check(self):
+        checked = 0
         for exercise in spec.discover(EXERCISES):
             folder = os.path.join(exercise.root, "alternatives")
             if not os.path.isdir(folder):
                 continue
-            for name in sorted(os.listdir(folder)):
-                if name.startswith("."):
-                    continue
+            names = [name for name in sorted(os.listdir(folder)) if not name.startswith(".")]
+            self.assertTrue(
+                names,
+                "%s/alternatives exists and holds no solution, so it asserts nothing" % exercise.id,
+            )
+            for name in names:
+                checked += 1
                 with self.subTest(exercise=exercise.id, alternative=name):
                     outcomes, _ = runner.run(exercise, os.path.join(folder, name))
                     failed = ["%s (%s)" % (out.check_id, out.detail) for out in outcomes if not out.ok]
                     self.assertEqual(failed, [], "the alternative fails checks the reference passes")
+        if not checked:
+            self.skipTest("no solution under alternatives/ yet; the first is issue #9")
 
 
 class Translations(unittest.TestCase):
