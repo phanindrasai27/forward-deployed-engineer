@@ -171,6 +171,19 @@ as the only dependency, keep Python 3.9 working, and add a test for the new
 behaviour in `tests/test_engine.py`. A change that makes a contributor's first
 hour shorter is worth more than one that makes the output prettier.
 
+## Publishing
+
+If you push through a route that rebuilds the tree from a local copy, such as the
+GitHub contents or git data API, read the remote head first and refuse to push
+unless it is the parent of your commit. A whole-tree publish from a clone that is
+behind reverts every commit that landed since the clone, and the commit that does
+it looks normal: correct message, correct author, green checks. `range verify`
+will not catch it, because the tree it reverts to was itself verified. The only
+symptom is somebody else's work disappearing, and by then it is in the history.
+
+Read the head, compare it, and abort on a mismatch. That check is three lines and
+it is the difference between publishing a change and reverting five.
+
 ## What a review looks like
 
 - the bar, run by us on your branch
