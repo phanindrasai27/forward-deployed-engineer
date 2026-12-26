@@ -36,8 +36,11 @@ def cmd_check(args):
             "no solution at %s. Give a file that exists, or leave --solution out to score the reference: %s"
             % (solution, ex.solution("reference"))
         )
-    outcomes, _ = runner.run(ex, solution, keep=args.keep)
+    outcomes, work = runner.run(ex, solution, keep=args.keep)
     print(report.outcome_table(ex, outcomes))
+    if args.keep and work:
+        print()
+        print("work directory kept at %s" % work)
     return 0 if all(o.ok for o in outcomes) else 1
 
 

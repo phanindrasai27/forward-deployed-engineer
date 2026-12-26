@@ -61,12 +61,14 @@ the green lines, and numbers that were computed rather than typed. **Exercise
 
 ## What you leave behind
 
-Five artefacts, and each one is a deliverable in its own right:
+Six artefacts, and each one is a deliverable in its own right:
 
 - a **scope note** that says what decision this supports and what it does not
 - an **eval report** with the split, the exclusions, the interval and the verdict
 - a **drift report** that separates "I looked and it is fine" from "I did not look"
 - a **runbook** an operator can follow without you
+- a **tool surface** with the permissions written down: who may read, who may
+  write, and what a retry does
 - a **demo** that runs on their data in one command
 
 ## The first hour on a new account

@@ -121,7 +121,7 @@ for the first time in front of a customer.
 ## The job behind the six
 
 [docs/the-job.md](docs/the-job.md) is the map: seven stages of a deployment, the
-failure each stage produces, the exercise that drills it, the five artefacts you
+failure each stage produces, the exercise that drills it, the six artefacts you
 leave behind, and the ten questions to ask in the first hour on a new account.
 
 ## Contribute a drill
