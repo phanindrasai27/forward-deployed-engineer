@@ -59,5 +59,65 @@ class ReadmeNumbers(unittest.TestCase):
         self.assertEqual(found, expected, "the per-exercise table disagrees with the repo")
 
 
+
+class NewCommand(unittest.TestCase):
+    """The README says what `range new` prints. The command's own output is the
+    fact, so the page is compared to it rather than to a memory of it."""
+
+    NUMBERS = {
+        "one": 1,
+        "two": 2,
+        "three": 3,
+        "four": 4,
+        "five": 5,
+        "six": 6,
+        "seven": 7,
+        "eight": 8,
+        "nine": 9,
+        "ten": 10,
+    }
+
+    def printed(self):
+        import contextlib
+        import io
+        import tempfile
+
+        from range import cli
+
+        original = cli.EXERCISES
+        buffer = io.StringIO()
+        try:
+            with tempfile.TemporaryDirectory() as folder:
+                cli.EXERCISES = folder
+                with contextlib.redirect_stdout(buffer):
+                    cli.main(["new", "99-probe"])
+        finally:
+            cli.EXERCISES = original
+        for line in buffer.getvalue().splitlines():
+            if line.startswith("next:"):
+                names = line.split(":", 1)[1]
+                return [part.strip() for part in names.replace(" and ", ", ").split(",") if part.strip()]
+        raise AssertionError("range new printed no next: line:\n%s" % buffer.getvalue())
+
+    def documented(self):
+        with open(README, encoding="utf-8") as fh:
+            text = fh.read()
+        match = re.search(r"the (\w+) files it still needs:(.+?)\n\n", text, re.S)
+        self.assertIsNotNone(match, "the README no longer says what range new prints")
+        return match.group(1), re.findall(r"`([^`]+)`", match.group(2))
+
+    def test_readme_count_matches_what_new_prints(self):
+        word, _ = self.documented()
+        self.assertEqual(
+            self.NUMBERS.get(word),
+            len(self.printed()),
+            "the README says %r files, and range new prints %d" % (word, len(self.printed())),
+        )
+
+    def test_readme_list_matches_what_new_prints(self):
+        _, names = self.documented()
+        self.assertEqual(names, self.printed(), "the README's file list is not what range new prints")
+
+
 if __name__ == "__main__":
     unittest.main()

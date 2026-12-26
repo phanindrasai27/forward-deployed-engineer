@@ -139,7 +139,8 @@ does not need a maintainer's judgement to be checked, only to be read.
 - **An exercise in a domain the six already cover:** data handover, eval, drift,
   runbook, demo, MCP. Follow the shape of the one next to it.
   `python3 -m range new 07-your-idea` writes the exercise manifest, and prints
-  the four files it still needs.
+  the five files it still needs: `data/make.py`, `referee.py`, `reference.py`,
+  `naive.py` and `NOTES.md`.
 - **An exercise in a new domain.** [docs/domains.md](docs/domains.md) names the
   three the range wants next, each with the published workflow it is drawn from:
   billing webhooks, identity provisioning, and support SLAs.
