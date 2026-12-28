@@ -8,6 +8,8 @@ not cover yet.
 Everything here is checked by one command, so a contribution is done when that
 command is green and the numbers on the front page still match the repo.
 
+**Where to start.** The open asks across this family, each with the command that decides it is done, are in [contributing.md](https://github.com/phanindrasai27/evidence/blob/main/contributing.md). This repository's own open asks are the issues labelled [`good first issue`](https://github.com/phanindrasai27/forward-deployed-engineer/labels/good%20first%20issue), and `kind:` and `size:` on each one say what it is and how long it should take.
+
 ## The bar
 
 **The reference solution passes every check, the naive solution fails exactly
