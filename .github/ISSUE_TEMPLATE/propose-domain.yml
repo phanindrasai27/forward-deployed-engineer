@@ -1,7 +1,7 @@
 name: Propose a domain
 description: A customer system the range should cover, with published rules
 title: "domain: "
-labels: ["type: domain"]
+labels: ["kind: domain"]
 body:
   - type: markdown
     attributes:

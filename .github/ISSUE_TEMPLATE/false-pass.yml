@@ -1,7 +1,7 @@
 name: A check that passes when it should fail
 description: You found a solution that is wrong and still scores full marks
 title: "false pass: "
-labels: ["type: false pass"]
+labels: ["kind: false pass"]
 body:
   - type: markdown
     attributes:

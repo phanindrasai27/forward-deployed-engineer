@@ -1,7 +1,7 @@
 name: Propose an exercise
 description: A seventh drill, in a domain the six cover or in a new one
 title: "exercise: "
-labels: ["type: exercise"]
+labels: ["kind: exercise"]
 body:
   - type: markdown
     attributes:

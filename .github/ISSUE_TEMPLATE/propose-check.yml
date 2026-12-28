@@ -1,7 +1,7 @@
 name: Propose a check
 description: Add one more question a referee asks about an exercise's artefacts
 title: "check: "
-labels: ["type: check"]
+labels: ["kind: check"]
 body:
   - type: markdown
     attributes:
