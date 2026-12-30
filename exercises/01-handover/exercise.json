@@ -4,8 +4,8 @@
   "minutes": 45,
   "failure_mode": "The customer's data does not look like the demo's data, and the fastest way to a clean-looking file is to drop the rows you cannot parse",
   "interface": "module",
-  "reference": "reference.py",
-  "naive": "naive.py",
+  "reference": "solutions/01-handover/reference.py",
+  "naive": "solutions/01-handover/naive.py",
   "naive_fails": [
     "conservation",
     "salary",

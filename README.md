@@ -73,8 +73,8 @@ python3 -m range check 01-handover --solution mine.py
 ```
 
 You get one line per check, with the difference when it fails: `expected 36, got
-38`. The whole loop is under five minutes for the first exercise if you read the
-brief carefully, and the brief is the exercise.
+38`. The first brief is a 45-minute exercise, and the loop from `show` to a
+scored solution is one command.
 
 ## Why the numbers hold
 
@@ -83,14 +83,16 @@ test suite:
 
 1. **The ground truth is recorded when the data is built, not recomputed by the
    solution.** Each `data/make.py` writes down what it injected as it injects it.
-   The reference solution in `reference.py` is written independently and has
+   The reference solution in `solutions/` is written independently and has
    never read that truth, so the two agreeing is evidence rather than a
    tautology.
 2. **Each exercise declares which checks its naive solution fails**, and
    `verify` fails if the actual set differs by even one. The naive solutions are
-   plausible, not straw men: `02-eval`'s gets every count right and only the
-   decision wrong, `04-runbook`'s passes the clean run, and `06-mcp`'s passes the
-   handshake and the end state after a single submit.
+   plausible, not straw men: `02-eval`'s passes three of seven, because it finds
+   the leak and measures on the right set and then reports a normal interval,
+   prints 0.0 for the queue it never tested, and ships; `04-runbook`'s passes the
+   clean run; `06-mcp`'s passes the handshake and the end state after a single
+   submit.
 3. **Every referee is mutation-tested.** `tests/test_engine.py` breaks each
    reference in a small, real way (a normalisation dropped, a z-score changed, a
    path assumption restored) and asserts the named check notices. A referee that
@@ -106,8 +108,9 @@ the table above and fails if this page and the repo disagree.
   can run all six tonight, offline, and find out which half of the job you have
   never done.
 - **A hiring manager.** One exercise is a 60-minute work sample with the rubric
-  already written: the check list is the rubric, and it is the same for every
-  candidate.
+  already written: hand over `exercises/01-handover/` and the check list is the
+  rubric. The reference solutions live in `solutions/`, outside the directory you
+  hand over, so the brief does not arrive with its answer beside it.
 - **A team.** The referees are small enough to adapt into an internal readiness
   check for the parts of the job your team keeps getting wrong.
 
@@ -139,8 +142,8 @@ does not need a maintainer's judgement to be checked, only to be read.
 - **An exercise in a domain the six already cover:** data handover, eval, drift,
   runbook, demo, MCP. Follow the shape of the one next to it.
   `python3 -m range new 07-your-idea` writes the exercise manifest, and prints
-  the five files it still needs: `data/make.py`, `referee.py`, `reference.py`,
-  `naive.py` and `NOTES.md`.
+  the five files it still needs: `data/make.py`, `referee.py`, `NOTES.md`,
+  `solutions/07-your-idea/reference.py` and `solutions/07-your-idea/naive.py`.
 - **An exercise in a new domain.** [docs/domains.md](docs/domains.md) names the
   three the range wants next, each with the published workflow it is drawn from:
   billing webhooks, identity provisioning, and support SLAs.
@@ -154,8 +157,8 @@ does not need a maintainer's judgement to be checked, only to be read.
 
 The ask is not a queue of wishes. Open issues are the shortest path:
 [good first issues](https://github.com/phanindrasai27/forward-deployed-engineer/labels/good%20first%20issue)
-are concrete asks with the acceptance written into them, at least one for each
-way of contributing. The bar itself is one sentence, in
+are the smallest asks, every open issue carries its acceptance inside it, and
+the labels say what kind of work it is. The bar itself is one sentence, in
 [CONTRIBUTING.md](CONTRIBUTING.md): the reference passes every check, the naive
 solution fails exactly the checks the manifest declares, and
 `python3 -m range verify` stays green.

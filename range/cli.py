@@ -36,7 +36,11 @@ def cmd_check(args):
             "no solution at %s. Give a file that exists, or leave --solution out to score the reference: %s"
             % (solution, ex.solution("reference"))
         )
-    outcomes, work = runner.run(ex, solution, keep=args.keep)
+    try:
+        outcomes, work = runner.run(ex, solution, keep=args.keep)
+    except runner.SolutionError as problem:
+        print("cannot score %s: %s" % (solution, problem))
+        return 1
     print(report.outcome_table(ex, outcomes))
     if args.keep and work:
         print()
@@ -139,7 +143,10 @@ def cmd_new(args):
             '}\n' % args.exercise
         )
     print("wrote %s" % target)
-    print("next: data/make.py, referee.py, reference.py, naive.py, NOTES.md")
+    print(
+        "next: data/make.py, referee.py, NOTES.md, solutions/%s/reference.py, solutions/%s/naive.py"
+        % (args.exercise, args.exercise)
+    )
     print("then register it: a data test and a mutation in tests/test_engine.py, and the README table.")
     print("the bar is in CONTRIBUTING.md: the reference passes, the naive fails exactly what the manifest declares.")
     return 0

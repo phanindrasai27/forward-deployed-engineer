@@ -4,8 +4,8 @@
   "minutes": 30,
   "failure_mode": "The demo that was written for the screenshot: green lines first, typed-in totals, and no way for the customer to tell it from one that never looks",
   "interface": "dir",
-  "reference": "reference",
-  "naive": "naive",
+  "reference": "solutions/05-demo/reference",
+  "naive": "solutions/05-demo/naive",
   "naive_fails": [
     "failure_first",
     "numbers",

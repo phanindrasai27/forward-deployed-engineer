@@ -110,8 +110,8 @@ things:
 | `exercise.json` | the id, the failure mode in one line, the customer's brief, the interface, and the exact list of checks the naive solution fails |
 | `data/make.py` | builds the data and **records the ground truth as it injects each defect**. Run it to write the committed files. |
 | `referee.py` | `truth(data_dir)` and `checks()`. Each check returns `(passed, detail)`, and the detail names the difference. |
-| `reference.py` (or a directory) | a solution written as if the truth did not exist. It must not import `make.py`. |
-| `naive.py` (or a directory) | the plausible twenty-minute attempt, not a straw man. It should pass the checks that are arithmetic and fail the ones that are judgement. |
+| `solutions/<id>/reference.py` (or a directory) | a solution written as if the truth did not exist. It must not import `make.py`. It lives outside the exercise directory, so the directory a candidate is handed does not contain the answer. |
+| `solutions/<id>/naive.py` (or a directory) | the plausible twenty-minute attempt, not a straw man. It should pass the checks that are arithmetic and fail the ones that are judgement. |
 | `NOTES.md` | four short sections: the failure mode, what a good answer does, what the naive solution does, what the referee checks. No marketing. |
 
 Then register it. Two places, and the suite fails if you miss either:

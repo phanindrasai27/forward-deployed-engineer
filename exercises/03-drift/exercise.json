@@ -4,8 +4,8 @@
   "minutes": 40,
   "failure_mode": "A monitor that only compares schemas misses the day the values move, and a monitor that flags every difference gets muted before that day arrives",
   "interface": "module",
-  "reference": "reference.py",
-  "naive": "naive.py",
+  "reference": "solutions/03-drift/reference.py",
+  "naive": "solutions/03-drift/naive.py",
   "naive_fails": [
     "flags",
     "unit",

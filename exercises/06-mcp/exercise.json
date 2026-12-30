@@ -4,8 +4,8 @@
   "minutes": 50,
   "failure_mode": "The server answers the protocol and does the job on the happy path, then submits the same candidate twice on a retry and lets a read-only token submit, because the boundaries were never part of the demo",
   "interface": "dir",
-  "reference": "reference",
-  "naive": "naive",
+  "reference": "solutions/06-mcp/reference",
+  "naive": "solutions/06-mcp/naive",
   "naive_fails": [
     "auth_required",
     "role_permission",

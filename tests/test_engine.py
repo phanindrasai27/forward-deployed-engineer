@@ -202,5 +202,33 @@ class Translations(unittest.TestCase):
                 self.assertNotIn("range:numbers", text, "%s copies the numbers block, which cannot be checked" % name)
 
 
+
+class SolutionShape(unittest.TestCase):
+    """A solution with the wrong shape gets one line that says so. Issue #11."""
+
+    def test_a_function_named_run_is_explained(self):
+        import contextlib
+        import io
+
+        from range import cli, spec
+
+        exercise = spec.discover(EXERCISES)[0]
+        work = tempfile.mkdtemp()
+        try:
+            path = os.path.join(work, "mine.py")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("def run(data_dir, work_dir):\n    return None\n")
+            buffer = io.StringIO()
+            with contextlib.redirect_stdout(buffer):
+                code = cli.main(["check", exercise.id, "--solution", path])
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+        output = buffer.getvalue()
+        self.assertEqual(code, 1)
+        self.assertNotIn("Traceback", output)
+        self.assertIn("solve", output)
+        self.assertLessEqual(len(output.strip().splitlines()), 2, "the message is longer than two lines")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -11,6 +11,10 @@ import traceback
 from dataclasses import dataclass, field
 
 
+class SolutionError(Exception):
+    """The solution cannot be run at all: wrong name, wrong shape, missing file."""
+
+
 @dataclass
 class Outcome:
     check_id: str
@@ -60,9 +64,17 @@ def run(exercise, solution_path, keep=False):
             shutil.copyfile(solution_path, target)
             module = load_module(target, "fde_solution_%s" % exercise.id.replace("-", "_"))
             if not hasattr(module, "solve"):
-                raise AttributeError("%s has no solve(data_dir, work_dir)" % solution_path)
+                found = sorted(
+                    name for name in dir(module) if not name.startswith("_") and callable(getattr(module, name))
+                )
+                raise SolutionError(
+                    "%s defines %s, and this exercise calls solve(data_dir, work_dir)"
+                    % (os.path.basename(solution_path), ", ".join(found) or "no functions")
+                )
             result = module.solve(exercise.data, work)
         elif exercise.interface == "dir":
+            if not os.path.isdir(solution_path):
+                raise SolutionError("%s is not a directory, and this exercise takes one" % solution_path)
             target = os.path.join(work, "solution")
             shutil.copytree(solution_path, target)
             result = {"solution_dir": target}

@@ -4,8 +4,8 @@
   "minutes": 40,
   "failure_mode": "The pipeline works on your machine, from your directory, once, and the person who has to run it gets a traceback and a runbook nobody executed",
   "interface": "dir",
-  "reference": "reference",
-  "naive": "naive",
+  "reference": "solutions/04-runbook/reference",
+  "naive": "solutions/04-runbook/naive",
   "naive_fails": [
     "idempotent",
     "path_independent",

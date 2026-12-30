@@ -116,7 +116,15 @@ class NewCommand(unittest.TestCase):
 
     def test_readme_list_matches_what_new_prints(self):
         _, names = self.documented()
-        self.assertEqual(names, self.printed(), "the README's file list is not what range new prints")
+
+        def shape(items):
+            # The scaffold is run with one id and the README names another, so the
+            # id segment is compared as a shape rather than as a string.
+            return [re.sub(r"solutions/[^/`]+/", "solutions/<id>/", item) for item in items]
+
+        self.assertEqual(
+            shape(names), shape(self.printed()), "the README's file list is not what range new prints"
+        )
 
 
 if __name__ == "__main__":

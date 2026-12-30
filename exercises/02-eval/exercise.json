@@ -4,8 +4,8 @@
   "minutes": 45,
   "failure_mode": "The eval measures the demo instead of the customer's task: leaked test items, an untested queue reported as 0.0, and a point estimate that ships a system the interval cannot support",
   "interface": "module",
-  "reference": "reference.py",
-  "naive": "naive.py",
+  "reference": "solutions/02-eval/reference.py",
+  "naive": "solutions/02-eval/naive.py",
   "naive_fails": [
     "dedupe",
     "interval",

@@ -7,6 +7,7 @@ import os
 from dataclasses import dataclass
 
 EXERCISE_FILE = "exercise.json"
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 @dataclass
@@ -31,8 +32,10 @@ class Exercise:
         return os.path.join(self.root, "referee.py")
 
     def solution(self, kind):
+        """Solutions live outside the exercise directory, so the directory a
+        candidate is handed does not contain the answer."""
         name = self.reference if kind == "reference" else self.naive
-        return os.path.join(self.root, name)
+        return os.path.join(REPO_ROOT, name)
 
     @property
     def notes(self):

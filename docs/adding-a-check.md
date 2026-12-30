@@ -153,10 +153,10 @@ changes with the same generic reason:
 ```python
         (
             "03-drift",
-            "reference.py",
+            "solutions/03-drift/reference.py",
             'accepted.append("optional column added: %s" % column)',
             'accepted.append("looked at, fine")',
-            "reasons",
+            "accepted_reasons",
         ),
 ```
 
