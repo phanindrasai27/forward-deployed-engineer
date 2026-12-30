@@ -6,9 +6,14 @@ about an hour, and this page is the whole path, with the real output of each
 command.
 
 The example adds one check to `03-drift`: the two changes the report accepts
-have to carry different reasons, each naming what was accepted. Today a report
-that records both as "looked at, fine" passes every check, which is the hole the
-check closes.
+have to carry different reasons, each naming what was accepted. A report that
+records both as "looked at, fine" passed every check before this, which is the
+hole the check closes.
+
+**This check has since landed**, in `accepted_reasons` on the `03-drift`
+referee, so the page now reads as the diff as it went in. Every step is the same
+for a check you add, including the ones this page does not have to invent: the
+open ones are the issues labelled `kind: check`.
 
 ## 0. What a check is
 

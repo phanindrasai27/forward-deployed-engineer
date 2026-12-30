@@ -160,7 +160,7 @@ class RefereesCanFail(unittest.TestCase):
 class AlternativesPass(unittest.TestCase):
     """A second solution with a different design is the evidence that a referee
     scores the artefact and not one implementation. Anything under
-    exercises/<id>/alternatives/ has to pass every check, and a directory there
+    solutions/<id>/alternatives/ has to pass every check, and a directory there
     that holds nothing is a failure rather than a green tick.
 
     No exercise has one yet: the first is issue #9. Until then this test skips,
@@ -170,7 +170,7 @@ class AlternativesPass(unittest.TestCase):
     def test_alternatives_pass_every_check(self):
         checked = 0
         for exercise in spec.discover(EXERCISES):
-            folder = os.path.join(exercise.root, "alternatives")
+            folder = os.path.join(os.path.dirname(exercise.solution("reference")), "alternatives")
             if not os.path.isdir(folder):
                 continue
             names = [name for name in sorted(os.listdir(folder)) if not name.startswith(".")]

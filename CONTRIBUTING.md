@@ -170,9 +170,9 @@ page worth citing.
 
 ## A second solution
 
-Put it at `exercises/<id>/alternatives/<name>.py`, or a directory if the
-exercise's interface is a directory. It must pass every check, and the test
-suite proves it does.
+Put it at `solutions/<id>/alternatives/<name>.py`, or a directory if the
+exercise's interface is a directory, next to `solutions/<id>/reference`. It must
+pass every check, and the test suite proves it does.
 
 The point is independence: a second solution that reaches the same artefacts by
 a different design is the evidence that the referee scores the output and not
