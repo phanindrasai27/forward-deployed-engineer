@@ -10,6 +10,10 @@ command is green and the numbers on the front page still match the repo.
 
 **Where to start.** The open asks across this family, each with the command that decides it is done, are in [contributing.md](https://github.com/phanindrasai27/evidence/blob/main/contributing.md). This repository's own open asks are the issues labelled [`good first issue`](https://github.com/phanindrasai27/forward-deployed-engineer/labels/good%20first%20issue), and `kind:` and `size:` on each one say what it is and how long it should take.
 
+**Every ask gets an answer within a day, and it is assigned to whoever speaks
+for it.** If nobody has answered in two days, treat the ask as void: the repo is
+not waiting on you, and you should not wait on it.
+
 ## The bar
 
 **The reference solution passes every check, the naive solution fails exactly
@@ -173,19 +177,6 @@ as the only dependency, keep Python 3.9 working, and add a test for the new
 behaviour in `tests/test_engine.py`. A change that makes a contributor's first
 hour shorter is worth more than one that makes the output prettier.
 
-## Publishing
-
-If you push through a route that rebuilds the tree from a local copy, such as the
-GitHub contents or git data API, read the remote head first and refuse to push
-unless it is the parent of your commit. A whole-tree publish from a clone that is
-behind reverts every commit that landed since the clone, and the commit that does
-it looks normal: correct message, correct author, green checks. `range verify`
-will not catch it, because the tree it reverts to was itself verified. The only
-symptom is somebody else's work disappearing, and by then it is in the history.
-
-Read the head, compare it, and abort on a mismatch. That check is three lines and
-it is the difference between publishing a change and reverting five.
-
 ## What a review looks like
 
 - the bar, run by us on your branch
@@ -207,3 +198,6 @@ it is the difference between publishing a change and reverting five.
 
 By contributing you agree that your work is released under the MIT licence in
 [LICENSE](LICENSE).
+
+Maintainers: [docs/maintaining.md](docs/maintaining.md) has the publishing rule
+that stops one lane from reverting another's commits, and the release checklist.
