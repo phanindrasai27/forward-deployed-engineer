@@ -60,6 +60,8 @@ def run(exercise, solution_path, keep=False):
     try:
         result = None
         if exercise.interface == "module":
+            if os.path.isdir(solution_path):
+                raise SolutionError("%s is a directory, and this exercise takes a file" % solution_path)
             target = os.path.join(work, "solution.py")
             shutil.copyfile(solution_path, target)
             module = load_module(target, "fde_solution_%s" % exercise.id.replace("-", "_"))

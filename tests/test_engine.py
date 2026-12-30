@@ -224,10 +224,41 @@ class SolutionShape(unittest.TestCase):
         finally:
             shutil.rmtree(work, ignore_errors=True)
         output = buffer.getvalue()
-        self.assertEqual(code, 1)
+        self.assertEqual(code, 2, "a wrong shape is a usage error, not a failed check")
         self.assertNotIn("Traceback", output)
         self.assertIn("solve", output)
         self.assertLessEqual(len(output.strip().splitlines()), 2, "the message is longer than two lines")
+
+    def test_both_shapes_say_what_they_take(self):
+        import contextlib
+        import io
+
+        from range import cli, spec
+
+        work = tempfile.mkdtemp()
+        try:
+            given_dir = os.path.join(work, "a-directory")
+            given_file = os.path.join(work, "a-file.py")
+            os.makedirs(given_dir)
+            with open(given_file, "w", encoding="utf-8") as fh:
+                fh.write("def solve(data_dir, work_dir):
+    return None
+")
+            cases = [
+                (given_dir, "01-handover", "is a directory, and this exercise takes a file"),
+                (given_file, "06-mcp", "is not a directory, and this exercise takes one"),
+            ]
+            for given, exercise_id, expected in cases:
+                buffer = io.StringIO()
+                with contextlib.redirect_stdout(buffer):
+                    code = cli.main(["check", exercise_id, "--solution", given])
+                output = buffer.getvalue()
+                self.assertEqual(code, 2, "%s: %s" % (exercise_id, output))
+                self.assertNotIn("Traceback", output, "%s: %s" % (exercise_id, output))
+                self.assertIn(expected, output, "%s: %s" % (exercise_id, output))
+                self.assertLessEqual(len(output.strip().splitlines()), 2)
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
 
 
 if __name__ == "__main__":

@@ -40,7 +40,7 @@ def cmd_check(args):
         outcomes, work = runner.run(ex, solution, keep=args.keep)
     except runner.SolutionError as problem:
         print("cannot score %s: %s" % (solution, problem))
-        return 1
+        return 2
     print(report.outcome_table(ex, outcomes))
     if args.keep and work:
         print()
