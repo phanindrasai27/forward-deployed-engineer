@@ -27,9 +27,11 @@ change to the scorer, which is an hour to a day. The issues labelled
 are the ones with no thinking left to do about scope, and `kind:` and `size:` on
 each say what it is and how long it should take.
 
-**Every ask gets an answer within a day, and it is assigned to whoever speaks
-for it.** If nobody has answered in two days, treat the ask as void: the repo is
-not waiting on you, and you should not wait on it.
+**Every ask gets an answer, and nothing here has to be assigned before you
+start.** An issue that is picked up carries `needs: owner`, so you can see whose
+hands it is in, and you can open the pull request on any issue that does not. If
+an ask sits with no reply for two days, that is a miss on my side rather than a
+sign to give up: comment again and it goes to the top of the list.
 
 ## The bar
 

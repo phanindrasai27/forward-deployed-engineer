@@ -29,6 +29,7 @@ same commit made locally, so a sha comparison aborts on your own last push.
 
 ## Answering an ask
 
-Every issue gets an answer within a day and an assignee. After two days with no
-answer the ask is void, and that is the maintainer's failure rather than the
-contributor's.
+Every issue gets an answer. Picking one up means applying `needs: owner`, which
+is how a reader knows whose hands it is in, and which is the only claim the label
+makes. An ask that sits with no reply for two days is a miss here, not a verdict
+on the ask: when it is commented on again, answer it first.
