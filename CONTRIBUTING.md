@@ -8,7 +8,24 @@ not cover yet.
 Everything here is checked by one command, so a contribution is done when that
 command is green and the numbers on the front page still match the repo.
 
-**Where to start.** The open asks across this family, each with the command that decides it is done, are in [contributing.md](https://github.com/phanindrasai27/evidence/blob/main/contributing.md). This repository's own open asks are the issues labelled [`good first issue`](https://github.com/phanindrasai27/forward-deployed-engineer/labels/good%20first%20issue), and `kind:` and `size:` on each one say what it is and how long it should take.
+**Where to start.** The six exercises are drills from the job itself: take over a
+messy handover, grade an eval run, catch a schema drift before the customer does,
+write a runbook somebody else can run at 3am, demo a broken build without lying
+about it, and hold a protocol contract when the client retries. Each one is a
+brief, a data set, a referee that scores the artefact rather than the code, a
+reference solution that passes every check and a naive one that fails exactly the
+failures the exercise is about. They are drills, not tutorials: you get the brief
+and the checks, and the work is the thing in between.
+
+Three ways in, cheapest first. Add one check to an exercise that already exists,
+which is an evening and has a walkthrough in
+[docs/adding-a-check.md](docs/adding-a-check.md). Write a seventh exercise in a
+domain the six do not cover, which is a day and starts from
+[docs/domains.md](docs/domains.md). Or take a second solution, a translation or a
+change to the scorer, which is an hour to a day. The issues labelled
+[`good first issue`](https://github.com/phanindrasai27/forward-deployed-engineer/labels/good%20first%20issue)
+are the ones with no thinking left to do about scope, and `kind:` and `size:` on
+each say what it is and how long it should take.
 
 **Every ask gets an answer within a day, and it is assigned to whoever speaks
 for it.** If nobody has answered in two days, treat the ask as void: the repo is
@@ -198,6 +215,9 @@ hour shorter is worth more than one that makes the output prettier.
 
 By contributing you agree that your work is released under the MIT licence in
 [LICENSE](LICENSE).
+
+This repo is one of a family of drills. [contributing.md](https://github.com/phanindrasai27/evidence/blob/main/contributing.md)
+lists the open asks across all of them; nothing here needs it to get started.
 
 Maintainers: [docs/maintaining.md](docs/maintaining.md) has the publishing rule
 that stops one lane from reverting another's commits, and the release checklist.
