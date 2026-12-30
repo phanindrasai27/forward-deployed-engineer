@@ -241,9 +241,7 @@ class SolutionShape(unittest.TestCase):
             given_file = os.path.join(work, "a-file.py")
             os.makedirs(given_dir)
             with open(given_file, "w", encoding="utf-8") as fh:
-                fh.write("def solve(data_dir, work_dir):
-    return None
-")
+                fh.write("def solve(data_dir, work_dir):" + chr(10) + "    return None" + chr(10))
             cases = [
                 (given_dir, "01-handover", "is a directory, and this exercise takes a file"),
                 (given_file, "06-mcp", "is not a directory, and this exercise takes one"),
