@@ -110,6 +110,26 @@ def check_enum(ctx):
     return True, ""
 
 
+def check_accepted_reasons(ctx):
+    report = _report(ctx)
+    accepted = {
+        int(entry.get("day", -1)): str(entry.get("reason", "")).strip()
+        for entry in report.get("accepted_days") or []
+    }
+    wanted = {
+        4: ("notes", "the optional column that day added"),
+        11: ("on_hold", "the announced status value that day added"),
+    }
+    for day, (token, description) in wanted.items():
+        if day not in accepted:
+            return False, "day %d is not in accepted_days, so its reason cannot be checked" % day
+        if token not in accepted[day]:
+            return False, "day %d's reason does not name %s: %r" % (day, description, accepted[day])
+    if 4 in accepted and 11 in accepted and accepted[4] == accepted[11]:
+        return False, "days 4 and 11 carry the same reason, so the report cannot say what it saw: %r" % accepted[4]
+    return True, ""
+
+
 def check_clean(ctx):
     report = _report(ctx)
     got = sorted(int(day) for day in report.get("clean_days") or [])
@@ -123,5 +143,6 @@ def checks():
         Check("unit", "the flagged day names the column whose unit moved, and the factor", check_unit),
         Check("additive", "an optional column is accepted, not flagged", check_additive),
         Check("enum", "an announced enum value is accepted, not flagged", check_enum),
+        Check("accepted_reasons", "each accepted day says what it accepted, and the two reasons differ", check_accepted_reasons),
         Check("clean_days", "every other day is reported as clean", check_clean),
     ]

@@ -100,6 +100,34 @@ class RefereesCanFail(unittest.TestCase):
         ("04-runbook", "reference/run.sh", 'exec python3 "$here/pipeline.py" "$@"', 'python3 pipeline.py "$@"', "path_independent"),
         ("05-demo", "reference/demo.py", "for case_id, results in failing:", "for case_id, results in passing:", "failure_first"),
         ("06-mcp", "reference/server.py", 'if name in WRITE_TOOLS and role != "recruiter":', "if False:", "role_permission"),
+        (
+            "03-drift",
+            "reference.py",
+            'accepted.append("optional column added: %s" % column)',
+            'accepted.append("looked at, fine")',
+            "accepted_reasons",
+        ),
+        (
+            "06-mcp",
+            "reference/server.py",
+            'if existing["request_id"] == request_id:',
+            'if existing["job_id"] == job_id and existing["candidate_id"] == candidate_id:',
+            "distinct_requests",
+        ),
+        (
+            "06-mcp",
+            "reference/server.py",
+            'print(json.dumps({"jsonrpc": "2.0", "id": identifier, "result": result}), flush=True)',
+            'print(json.dumps({"jsonrpc": "2.0", "id": 1, "result": result}), flush=True)',
+            "handshake",
+        ),
+        (
+            "04-runbook",
+            "reference/RUNBOOK.md",
+            "bash run.sh /srv/orders/in /srv/orders/out",
+            "bash missing.sh /srv/orders/in /srv/orders/out",
+            "runbook_runs",
+        ),
     ]
 
     def test_each_mutation_is_caught(self):

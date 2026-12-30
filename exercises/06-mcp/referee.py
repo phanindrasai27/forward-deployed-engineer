@@ -61,7 +61,13 @@ class Client:
         line = self.proc.stdout.readline()
         if not line:
             raise RuntimeError("the server closed the connection during %s" % method)
-        return json.loads(line)
+        response = json.loads(line)
+        if response.get("id") != self.counter:
+            raise RuntimeError(
+                "the server answered request %d with id %r: a client that does not read the id cannot tell one answer from another"
+                % (self.counter, response.get("id"))
+            )
+        return response
 
     def tool(self, name, arguments, token):
         params = {"name": name, "arguments": arguments}
@@ -266,6 +272,33 @@ def check_shortlist(ctx):
     return unchanged(store, ctx.truth)
 
 
+def check_distinct_requests(ctx):
+    store, tokens = fresh(ctx, "distinct")
+    client = Client(server_path(ctx), store, tokens)
+    try:
+        first = client.tool(
+            "submit_candidate", {"job_id": "J1", "candidate_id": "C1", "request_id": "req-1"}, "tok-recruiter")
+        second = client.tool(
+            "submit_candidate", {"job_id": "J1", "candidate_id": "C1", "request_id": "req-2"}, "tok-recruiter")
+    finally:
+        client.close()
+    first_body, first_error = payload(first)
+    second_body, second_error = payload(second)
+    if first_error or second_error:
+        return False, "one of two submissions with different request ids was refused: %r then %r" % (
+            first_body,
+            second_body,
+        )
+    if not second_body.get("created"):
+        return False, "a second submission with a different request_id was treated as a retry: %r" % (second_body,)
+    state = read_store(store)
+    return eq(
+        sorted(item["request_id"] for item in state["submissions"]),
+        ["req-1", "req-2"],
+        "the request ids the store holds",
+    )
+
+
 def checks():
     return [
         Check("handshake", "initialize and tools/list answer with the four tools, and write nothing", check_handshake),
@@ -274,4 +307,5 @@ def checks():
         Check("single_submission", "a retry with the same request_id is one submission, not two", check_single_submission),
         Check("state_after_action", "the job moves to submitted, one activity entry, and no other record changes", check_state_after_action),
         Check("shortlist", "a candidate who is not on the shortlist is refused, and the store is untouched", check_shortlist),
+        Check("distinct_requests", "two submissions with different request ids are two submissions", check_distinct_requests),
     ]

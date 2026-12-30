@@ -6,8 +6,12 @@ You run one command. It reads `orders.csv` from an input directory and writes
 ## Normal run
 
 ```sh
-bash run.sh /path/to/input /path/to/output
+bash run.sh /srv/orders/in /srv/orders/out
 ```
+
+The export lands in `/srv/orders/in` and the summary goes to `/srv/orders/out`.
+Change both paths if yours are somewhere else; nothing else in the command
+changes.
 
 Safe to run twice: it overwrites `summary.json` rather than appending, so a
 re-run after a failure gives the same numbers, not double.

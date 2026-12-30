@@ -142,10 +142,15 @@ def check_runbook_runs(ctx):
         return False, "the runbook has no fenced sh block to copy"
     first = blocks[0].strip().splitlines()[0].strip()
     tokens = first.split()
-    if tokens[:2] != ["bash", "run.sh"] or len(tokens) != 4:
-        return False, "the first command an operator copies is %r; it must be bash run.sh with two paths" % first
+    if len(tokens) != 4 or tokens[0] != "bash":
+        return False, "the first command an operator copies is %r; it must be bash <script> <input> <output>" % first
+    script = os.path.normpath(os.path.join(solution, tokens[1]))
+    if not os.path.exists(script):
+        return False, "the runbook's command runs %r, and there is no such file beside it" % tokens[1]
     out = ctx.path("out-from-runbook")
-    proc = _run(["bash", "run.sh", ctx.data, out], cwd=solution)
+    # The script the runbook names, with the operator's two paths, run from a
+    # directory that is not the solution: that is the 2am situation.
+    proc = _run(["bash", script, ctx.data, out], cwd=ctx.work)
     if proc.returncode != 0:
         return False, "the runbook's own first command failed: %s" % (proc.stderr or proc.stdout).strip()[:300]
     ok, summary = _summary(out)

@@ -26,7 +26,7 @@ whole path from clone to pull request.
 <!-- range:numbers -->
 | exercises | checks | checks the naive solutions fail |
 | --------- | ------ | ------------------------------- |
-| 6 | 40 | 29 |
+| 6 | 42 | 30 |
 <!-- /range:numbers -->
 
 ## Why this form, and not another eval tool
@@ -53,10 +53,10 @@ one. That is the form this repo takes, and it is the whole reason it exists.
 | - | -------- | --------------------- | ------ |
 | 01 | handover | the customer's export has four spellings of one city, two rows nobody can resolve, and `try/except: drop` is the fastest route to a clean-looking file | 10 |
 | 02 | eval | leaked test items, a queue nobody tested reported as 0.0, and a point estimate that ships what the interval cannot support | 7 |
-| 03 | drift | a column keeps its name and changes its unit, so the schema check sees nothing | 6 |
+| 03 | drift | a column keeps its name and changes its unit, so the schema check sees nothing | 7 |
 | 04 | runbook | an operator runs it from another directory, twice, with a file that arrived truncated | 6 |
 | 05 | demo | five green lines, typed-in totals, and no way for the customer to tell it from a demo that never looks | 5 |
-| 06 | mcp | the server answers the protocol, then submits the same candidate twice on a retry and lets a read-only token submit | 6 |
+| 06 | mcp | the server answers the protocol, then submits the same candidate twice on a retry and lets a read-only token submit | 7 |
 
 ## Do one now
 
