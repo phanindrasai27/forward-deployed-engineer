@@ -1,0 +1,26 @@
+{
+ "format": "basis/2",
+ "claims": [
+  {
+   "id": "engine-suite",
+   "subject": "the exercise engine's own tests",
+   "claim": "the engine's 13 tests pass with 1 skipped",
+   "verdict": "supported",
+   "kind": "measured",
+   "mode": "gate",
+   "command": "forward-deployed-engineer.suite",
+   "basis": "forward-deployed-engineer.suite: python3 -m unittest discover -s tests -p test_*.py; exit 0",
+   "emitted_by": "forward-deployed-engineer/claims/basis.json",
+   "coverage": {
+    "n": 13,
+    "of": 13,
+    "unit": "tests"
+   },
+   "cannot_see": [
+    "the exercises are the repository's own, so a passing suite shows the range grades itself, not that a candidate is good",
+    "the skipped test is counted as a pass here"
+   ],
+   "falsifier": "a test in tests/ that fails"
+  }
+ ]
+}
