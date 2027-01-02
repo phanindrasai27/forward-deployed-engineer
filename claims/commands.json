@@ -1,0 +1,21 @@
+{
+ "format": "commands/1",
+ "tool": "forward-deployed-engineer",
+ "note": "One entry per command id. An id is `tool.name`; basis.commands resolves it here and runs the argv with no shell. A claim names an id, never a command line.",
+ "commands": {
+  "suite": {
+   "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_*.py"
+   ],
+   "exit": 0,
+   "contains": "Ran 13 tests"
+  }
+ }
+}
